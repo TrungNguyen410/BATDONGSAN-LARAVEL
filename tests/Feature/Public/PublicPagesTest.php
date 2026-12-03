@@ -204,4 +204,30 @@ class PublicPagesTest extends PublicTestCase
             ->assertJsonPath('message', 'Không tìm thấy môi giới');
         $this->getJson('/api/v1/khong-co')->assertNotFound()->assertJsonPath('message', 'Không tìm thấy tài nguyên');
     }
+
+    public function test_pages_send_the_security_headers(): void
+    {
+        $response = $this->get(route('home'))
+            ->assertOk()
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+        $csp = (string) $response->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("frame-ancestors 'none'", $csp);
+        $this->assertStringContainsString("script-src 'self'", $csp);
+        $this->assertStringContainsString("object-src 'none'", $csp);
+        $this->assertStringNotContainsString('unsafe-inline', $csp);
+        // Every script is a file: an inline <script> would be blocked by that policy.
+        $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\bsrc=)[^>]*>/i', $response->getContent());
+    }
+
+    public function test_the_json_api_is_not_readable_from_other_origins(): void
+    {
+        $response = $this->getJson('/api/v1/categories', ['Origin' => 'https://evil.example']);
+
+        $response->assertOk();
+        $this->assertNotSame('*', $response->headers->get('Access-Control-Allow-Origin'));
+        $this->assertNotSame('https://evil.example', $response->headers->get('Access-Control-Allow-Origin'));
+    }
 }

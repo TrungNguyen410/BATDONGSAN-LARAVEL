@@ -130,6 +130,7 @@
     try {
       var url = new URL(match[1]);
       var host = url.hostname.toLowerCase();
+      if (url.protocol !== 'https:') return null;
       return host === 'google.com' || host.slice(-11) === '.google.com' ? url.href : null;
     } catch (ignored) {
       return null;

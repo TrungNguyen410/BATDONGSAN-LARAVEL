@@ -13,7 +13,7 @@ class MediaUploadTest extends BrokerTestCase
 {
     public function test_a_picture_whose_bytes_do_not_match_its_type_is_refused_after_the_listing_is_saved(): void
     {
-        // A PNG sent as cover.jpg (declared image/jpeg). Unrecognised bytes would pass, as in Java.
+        // A PNG sent as cover.jpg (declared image/jpeg).
         $real = UploadedFile::fake()->image('real.png', 10, 10);
         $png = file_get_contents($real->getRealPath());
         $fake = UploadedFile::fake()->createWithContent('cover.jpg', $png);
@@ -55,6 +55,35 @@ class MediaUploadTest extends BrokerTestCase
         $this->get('/media/properties/abc/missing.png')->assertNotFound();
         $this->get('/media/properties/../.env')->assertNotFound();
         $this->get('/media/other/file.png')->assertNotFound();
+    }
+
+    public function test_stored_media_is_served_with_the_type_of_its_extension_not_its_bytes(): void
+    {
+        Storage::disk('public')->put('properties/abc/evil.png', '<!DOCTYPE html><body><script>alert(1)</script></body>');
+        Storage::disk('public')->put('users/abc/evil.jpg', '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>');
+
+        $this->get('/media/properties/abc/evil.png')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertHeader('Content-Security-Policy', 'sandbox');
+        $this->get('/media/users/abc/evil.jpg')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+    }
+
+    public function test_an_image_upload_whose_bytes_are_not_a_known_image_is_refused(): void
+    {
+        foreach ([
+            '<!DOCTYPE html><body><script>alert(1)</script></body>',
+            '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>',
+            'just some text',
+        ] as $bytes) {
+            $fake = UploadedFile::fake()->createWithContent('cover.png', $bytes);
+
+            $this->from(route('broker.properties'))
+                ->post(route('broker.properties.store'), $this->listingForm(['coverFile' => $fake]))
+                ->assertSessionHas('error', 'Nội dung tệp không khớp với loại đã khai báo');
+        }
+
+        $this->assertSame(0, Media::count());
     }
 
     public function test_the_broker_root_redirects_to_the_dashboard(): void

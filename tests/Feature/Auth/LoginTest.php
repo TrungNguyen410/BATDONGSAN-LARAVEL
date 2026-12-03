@@ -118,13 +118,34 @@ class LoginTest extends AuthTestCase
             ->assertSessionHasErrors(['general' => 'Quá nhiều yêu cầu. Vui lòng thử lại sau.']);
     }
 
-    public function test_correct_password_still_works_after_the_failed_login_limit(): void
+    public function test_correct_password_is_refused_until_the_lockout_window_ends(): void
     {
-        // Java only counts failed attempts; a correct password is never blocked by that counter.
-        for ($i = 0; $i < 6; $i++) {
+        // Otherwise the lockout would only tell a password guesser which guesses were wrong.
+        for ($i = 0; $i < 5; $i++) {
             $this->attemptLogin(self::BROKER_EMAIL, 'wrong-password');
         }
 
+        $this->attemptLogin(self::BROKER_EMAIL)
+            ->assertSessionHasErrors(['general' => 'Quá nhiều yêu cầu. Vui lòng thử lại sau.']);
+        $this->assertGuest();
+
+        $this->travel(15)->minutes();
+        $this->travel(1)->seconds();
+        $this->attemptLogin(self::BROKER_EMAIL)->assertRedirect(route('broker.dashboard'));
+    }
+
+    public function test_a_successful_login_clears_the_failed_attempts(): void
+    {
+        for ($i = 0; $i < 4; $i++) {
+            $this->attemptLogin(self::BROKER_EMAIL, 'wrong-password');
+        }
+        $this->attemptLogin(self::BROKER_EMAIL)->assertRedirect(route('broker.dashboard'));
+        $this->post(route('logout'));
+        $this->travel(61)->seconds(); // past the per-IP minute
+
+        for ($i = 0; $i < 4; $i++) {
+            $this->attemptLogin(self::BROKER_EMAIL, 'wrong-password');
+        }
         $this->attemptLogin(self::BROKER_EMAIL)->assertRedirect(route('broker.dashboard'));
     }
 

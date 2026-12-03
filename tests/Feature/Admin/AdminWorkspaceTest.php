@@ -163,4 +163,17 @@ class AdminWorkspaceTest extends AdminTestCase
             ->assertSessionHasErrors(['general' => 'Truy cập bị từ chối']);
         $this->assertSame(UserStatus::ACTIVE, $this->broker()->fresh()->status);
     }
+
+    public function test_the_status_action_only_locks_or_unlocks(): void
+    {
+        $broker = User::findOrFail(AccountSeeder::BROKER_ID);
+        foreach ([$broker, $this->admin()] as $user) {
+            $this->from(route('admin.brokers'))
+                ->patch(route('admin.users.status', $user->id), ['status' => 'DELETED'])
+                ->assertRedirect(route('admin.brokers'))
+                ->assertSessionHasErrors(['general' => 'Nội dung yêu cầu không hợp lệ']);
+            $this->assertSame(UserStatus::ACTIVE, $user->fresh()->status);
+        }
+        $this->assertSame(0, AuditLog::count());
+    }
 }

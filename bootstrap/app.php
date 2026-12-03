@@ -4,6 +4,7 @@ use App\Exceptions\BusinessException;
 use App\Exceptions\ErrorResponder;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\IpRateLimit;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ValidateAuthenticatedSession;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'TRUSTED_PROXIES',
             '127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16',
         )))));
+        $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [
             ValidateAuthenticatedSession::class,
             IpRateLimit::class,
@@ -33,6 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Laravel only leaves out password fields named "password"; the reset and change forms use these names.
+        $exceptions->dontFlash(['new_password', 'new_password_confirmation', 'otp_code']);
         $exceptions->render(function (BusinessException $exception, Request $request) {
             return app(ErrorResponder::class)->respond($request, $exception->status(), $exception->getMessage());
         });
