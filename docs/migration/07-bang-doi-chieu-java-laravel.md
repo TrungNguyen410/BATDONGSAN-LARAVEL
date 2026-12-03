@@ -1,9 +1,9 @@
 # Bước 8 — Bảng đối chiếu hàm Java / React → file Laravel
 
-Bảng tra nhanh: mỗi lớp hoặc hàm của `backend-springboot` (và màn hình của `frontend-react`) nằm ở đâu trong
-`laravel-app`. Chi tiết quy tắc và các điểm lạ được giữ nằm ở tài liệu từng bước (01 → 06).
+Bảng tra nhanh: mỗi lớp hoặc hàm của `backend-springboot` (và màn hình của `frontend-react`, repo `trhlow/TraVinh-Shelter`) nằm ở đâu trong
+repo này. Chi tiết quy tắc và các điểm lạ được giữ nằm ở tài liệu từng bước (01 → 06).
 
-Đường dẫn Java tính từ `com/travinh/realty/`, đường dẫn Laravel tính từ `laravel-app/`.
+Đường dẫn Java tính từ `com/travinh/realty/`, đường dẫn Laravel tính từ thư mục gốc của repo này.
 
 ## Xác thực và phiên làm việc
 
