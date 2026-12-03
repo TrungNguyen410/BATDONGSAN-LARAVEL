@@ -49,7 +49,7 @@
         ? ['href' => $brokerPostUrl, 'icon' => 'Plus', 'label' => 'Đăng tin']
         : ['href' => $isAdmin ? route('admin.overview') : route('login'), 'icon' => 'User', 'label' => 'Tài khoản'];
     $mobileNav = [
-        ['href' => route('home'), 'icon' => 'Home', 'label' => 'Home'],
+        ['href' => route('home'), 'icon' => 'Home', 'label' => 'Trang chủ'],
         ['href' => $search(), 'icon' => 'Search', 'label' => 'Tìm kiếm'],
         ['href' => route('brokers.index'), 'icon' => 'IdCard', 'label' => 'Môi giới'],
         $mobileAccount,

@@ -7,8 +7,18 @@
 .tab-bar[hidden],
 .filter-group[hidden],
 .pcard-img[hidden],
-.pcard-img-empty[hidden] {
+.pcard-img-empty[hidden],
+.thumb-empty[hidden] {
   display: none;
+}
+
+/* <x-listing-thumb> without a photo: the same frame as the image, never a broken-image icon. */
+.thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-strong);
+  color: var(--color-muted);
 }
 
 /* Logout is a POST form; let its button sit in the header row like the other actions. */

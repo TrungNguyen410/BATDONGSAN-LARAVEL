@@ -234,7 +234,7 @@
                 <div class="contact-card">
                     <div class="contact-card-broker">
                         @if ($broker['avatarUrl'] !== '')
-                            <img alt="" class="contact-avatar" src="{{ $broker['avatarUrl'] }}">
+                            <img alt="" class="contact-avatar" src="{{ $broker['avatarUrl'] }}" width="56" height="56">
                         @else
                             <span class="contact-avatar contact-avatar-initial" aria-hidden="true">{{ mb_substr($brokerName, 0, 1) }}</span>
                         @endif

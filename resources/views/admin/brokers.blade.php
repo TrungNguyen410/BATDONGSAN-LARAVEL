@@ -8,7 +8,7 @@
             <h2 class="dashboard-section-title">Cấp tài khoản môi giới</h2>
             <p class="dashboard-section-subtitle">Admin tạo tài khoản và gửi thông tin đăng nhập cho broker bên ngoài hệ thống.</p>
             <div class="auth-field">
-                <label class="auth-field-label" for="broker-username">Username</label>
+                <label class="auth-field-label" for="broker-username">Tên đăng nhập</label>
                 <input id="broker-username" class="input" name="username" value="{{ old('username') }}" required minlength="3">
             </div>
             <div class="auth-field">

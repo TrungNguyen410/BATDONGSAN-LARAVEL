@@ -20,7 +20,7 @@
             <h2 class="dashboard-section-title">Cập nhật hồ sơ môi giới</h2>
             <p class="dashboard-section-subtitle">Số điện thoại và tên môi giới sẽ hiển thị trên các tin đăng.</p>
             <div class="dashboard-form-avatar-row">
-                <img class="dashboard-form-avatar-img" src="{{ $profile?->avatar_url }}" alt="Ảnh đại diện môi giới"
+                <img class="dashboard-form-avatar-img" @if ($profile?->avatar_url) src="{{ $profile->avatar_url }}" @endif alt="Ảnh đại diện môi giới"
                      width="72" height="72" data-file-preview-target="avatar" @if (! $profile?->avatar_url) hidden @endif>
                 <div class="dashboard-form-avatar-placeholder" data-file-preview-placeholder="avatar" @if ($profile?->avatar_url) hidden @endif>
                     <x-icon name="User" :size="32" class="icon-muted" />
