@@ -137,4 +137,19 @@ class PropertySearchTest extends PublicTestCase
             ->assertJsonPath('content.0.attributes.ward', 'phuong-tra-vinh')
             ->assertJsonPath('content.0.status', 'AVAILABLE');
     }
+
+    public function test_huge_exponents_are_rejected_instead_of_exhausting_memory(): void
+    {
+        foreach (['1e999999999', '1e99999999999999999999', '1e-999999999'] as $value) {
+            $this->getJson('/api/v1/properties?minPrice='.$value)
+                ->assertStatus(400)
+                ->assertJsonPath('message', 'Giá trị số không hợp lệ cho minPrice');
+            $this->getJson('/api/v1/properties?attr.area.max='.$value)
+                ->assertStatus(400)
+                ->assertJsonPath('message', 'Giá trị số không hợp lệ cho attr.area.max');
+        }
+        // An equality value that cannot be a real number is compared as text.
+        $this->getJson('/api/v1/properties?attr.bedrooms=1e999999999')->assertOk();
+        $this->get('/search?minPrice=1e999999999')->assertOk();
+    }
 }

@@ -12,7 +12,7 @@ use Throwable;
 /**
  * Port of infrastructure/storage/LocalMediaStorage. Files go to the "public" disk under
  * properties/<id>/ or users/<id>/ and are served at /media/... like Java's /media/** handler.
- * The declared content type must be on the allow list and the first 16 bytes must not contradict it.
+ * The declared content type must be on the allow list and the first 16 bytes must carry its signature.
  */
 class LocalMediaStorage
 {
@@ -31,6 +31,15 @@ class LocalMediaStorage
     ];
 
     private const ACTIVE_CONTENT_PREFIXES = ['<html', '<script', '<?xml', '%pdf', 'pk', 'mz', '#!'];
+
+    /** The type a stored file is served as, from the extension it was saved with; null for anything else. */
+    public static function contentTypeForPath(string $path): ?string
+    {
+        $extension = '.'.strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        $contentType = array_search($extension, self::EXTENSIONS_BY_CONTENT_TYPE, true);
+
+        return $contentType === false ? null : $contentType;
+    }
 
     public function store(string $propertyId, ?UploadedFile $file, MediaType $mediaType): string
     {
@@ -129,7 +138,8 @@ class LocalMediaStorage
 
             return;
         }
-        if ($detected !== null && $detected !== $contentType) {
+        // Every allowed image type has a signature, so unrecognised bytes (HTML, SVG, text) are refused.
+        if ($detected !== $contentType) {
             throw new BusinessException(415, 'Nội dung tệp không khớp với loại đã khai báo');
         }
         if (self::looksLikeActiveContent($header)) {

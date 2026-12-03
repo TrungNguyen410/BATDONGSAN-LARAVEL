@@ -35,6 +35,9 @@ class PropertySearchService
     /** java.math.BigDecimal(String) grammar. */
     private const BIG_DECIMAL_PATTERN = '/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/';
 
+    /** Far past DECIMAL(65,30), so no real filter value is refused. */
+    private const MAX_DECIMAL_EXPONENT = 100;
+
     /**
      * Public search: HIDDEN listings never appear; without a status filter only AVAILABLE ones do.
      *
@@ -194,11 +197,9 @@ class PropertySearchService
     private function parseDecimal(string $name, string $value): string
     {
         $trimmed = trim($value);
-        if (preg_match(self::BIG_DECIMAL_PATTERN, $trimmed) !== 1) {
-            throw BusinessException::badRequest('Giá trị số không hợp lệ cho '.$name);
-        }
+        $plain = preg_match(self::BIG_DECIMAL_PATTERN, $trimmed) === 1 ? $this->plainDecimal($trimmed) : null;
 
-        return $this->plainDecimal($trimmed);
+        return $plain ?? throw BusinessException::badRequest('Giá trị số không hợp lệ cho '.$name);
     }
 
     private function parseAttributeValue(string $value): bool|int|float|string
@@ -210,9 +211,9 @@ class PropertySearchService
         if (strcasecmp($normalized, 'true') === 0 || strcasecmp($normalized, 'false') === 0) {
             return strcasecmp($normalized, 'true') === 0;
         }
-        if (preg_match(self::BIG_DECIMAL_PATTERN, $normalized) === 1) {
-            $number = $this->plainDecimal($normalized);
-
+        // A value whose exponent is out of range is compared as text.
+        $number = preg_match(self::BIG_DECIMAL_PATTERN, $normalized) === 1 ? $this->plainDecimal($normalized) : null;
+        if ($number !== null) {
             return str_contains($number, '.') ? (float) $number : (int) $number;
         }
 
@@ -233,8 +234,11 @@ class PropertySearchService
         return ! is_string($value) || trim($value) === '' ? null : trim($value);
     }
 
-    /** Expands exponent notation so MySQL CAST(... AS DECIMAL) reads the value BigDecimal did. */
-    private function plainDecimal(string $value): string
+    /**
+     * Expands exponent notation so MySQL CAST(... AS DECIMAL) reads the value BigDecimal did. Null when the
+     * exponent is beyond MAX_DECIMAL_EXPONENT: expanding 1e999999999 would need a 1 GB string.
+     */
+    private function plainDecimal(string $value): ?string
     {
         if (stripos($value, 'e') === false) {
             $sign = str_starts_with($value, '-') ? '-' : '';
@@ -244,6 +248,10 @@ class PropertySearchService
             return $sign.rtrim($unsigned, '.');
         }
         [$mantissa, $exponent] = preg_split('/[eE]/', $value);
+        $exponentDigits = ltrim($exponent, '+-0');
+        if (strlen($exponentDigits) > 3 || (int) $exponentDigits > self::MAX_DECIMAL_EXPONENT) {
+            return null;
+        }
         $plain = $this->plainDecimal($mantissa);
         $sign = str_starts_with($plain, '-') ? '-' : '';
         [$int, $fraction] = array_pad(explode('.', ltrim($plain, '-')), 2, '');

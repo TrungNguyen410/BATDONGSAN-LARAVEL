@@ -137,4 +137,26 @@ class PasswordTest extends AuthTestCase
     {
         $this->get(route('account.password'))->assertRedirect(route('login'));
     }
+
+    public function test_new_passwords_and_otp_codes_are_never_flashed_back_into_the_session(): void
+    {
+        $this->post(route('password.reset.update'), [
+            'email' => self::BROKER_EMAIL,
+            'otp_code' => '123456',
+            'new_password' => 'SecretPass123',
+            'new_password_confirmation' => 'Different999',
+        ])->assertSessionHasErrors('new_password');
+        $this->assertSame(['email' => self::BROKER_EMAIL], session()->getOldInput());
+
+        $this->loginAsBroker();
+        $this->patch(route('account.password.update'), [
+            'current_password' => self::PASSWORD,
+            'new_password' => 'NewSecret1',
+            'new_password_confirmation' => 'Mismatch22',
+        ])->assertSessionHasErrors('new_password');
+        $old = session()->getOldInput();
+        $this->assertArrayNotHasKey('new_password', $old);
+        $this->assertArrayNotHasKey('new_password_confirmation', $old);
+        $this->assertArrayNotHasKey('current_password', $old);
+    }
 }
