@@ -55,6 +55,22 @@ class DesignRulesTest extends TestCase
         }));
     }
 
+    public function test_badges_use_the_badge_size_and_never_wrap(): void
+    {
+        $badges = ['.badge', '.specialty-tag', '.dashboard-status-tab-count'];
+        $found = array_fill_keys($badges, ['font-size' => null, 'white-space' => null]);
+        $this->violations(function (string $selector, string $property, string $value) use (&$found): ?string {
+            if (isset($found[$selector]) && array_key_exists($property, $found[$selector])) {
+                $found[$selector][$property] = $value;
+            }
+
+            return null;
+        });
+
+        $expected = array_fill_keys($badges, ['font-size' => 'var(--text-badge)', 'white-space' => 'nowrap']);
+        $this->assertSame($expected, $found);
+    }
+
     public function test_the_listing_description_keeps_a_readable_line_length(): void
     {
         $found = [];

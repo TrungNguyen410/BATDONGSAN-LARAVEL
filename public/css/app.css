@@ -273,9 +273,10 @@ img { display: block; max-width: 100%; }
   gap: var(--space-1);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
-  font-size: var(--text-caption);
+  font-size: var(--text-badge);
   font-weight: 600;
   line-height: 1.4;
+  white-space: nowrap;
 }
 
 .badge-success { background: var(--color-success-bg); color: var(--color-success); }
@@ -2985,7 +2986,8 @@ img { display: block; max-width: 100%; }
    SPECIALTY TAG
    ============================================================ */
 .specialty-tag {
-  font-size: var(--text-caption);
+  font-size: var(--text-badge);
+  white-space: nowrap;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
   background: var(--color-surface-strong);

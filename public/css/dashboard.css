@@ -599,7 +599,8 @@
 }
 
 .dashboard-status-tab-count {
-  font-size: var(--text-caption);
+  font-size: var(--text-badge);
+  white-space: nowrap;
   font-weight: 600;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-full);
