@@ -1,0 +1,165 @@
+/* gallery.css — Shopee-style image gallery for property detail */
+
+/* ── Wrapper ─────────────────────────────────────────────── */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Main image container ────────────────────────────────── */
+.gallery-main {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-surface-strong);
+}
+
+@media (min-width: 768px) {
+  .gallery-main {
+    height: 460px;
+  }
+}
+
+.gallery-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-main:hover .gallery-main-img {
+  transform: scale(1.04);
+}
+
+/* ── Nav arrow buttons ───────────────────────────────────── */
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: rgb(255 255 255 / 0.9);
+  color: var(--color-ink);
+  border: none;
+  cursor: pointer;
+  box-shadow: none;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.gallery-nav:hover {
+  background-color: rgb(255 255 255 / 1);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-nav:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.gallery-nav-prev {
+  left: 12px;
+}
+
+.gallery-nav-next {
+  right: 12px;
+}
+
+/* ── Counter badge ───────────────────────────────────────── */
+.gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: rgb(0 0 0 / 0.45);
+  color: var(--color-on-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Thumbnail strip ─────────────────────────────────────── */
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-behavior: smooth;
+}
+
+/* hide scrollbar — mirrors existing .no-scrollbar utility */
+.gallery-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.gallery-thumbs {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Individual thumbnail button ─────────────────────────── */
+.gallery-thumb {
+  flex-shrink: 0;
+  width: 84px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-thumb:hover {
+  opacity: 0.9;
+  border-color: var(--color-border-strong);
+}
+
+.gallery-thumb.is-active {
+  border-color: var(--color-primary);
+  opacity: 1;
+}
+
+/* ── Empty / placeholder ─────────────────────────────────── */
+.gallery-placeholder {
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-strong);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .gallery-placeholder {
+    height: 460px;
+  }
+}

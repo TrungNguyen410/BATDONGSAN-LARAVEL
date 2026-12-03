@@ -1,0 +1,240 @@
+[
+  {
+    "id": "22222222-2222-2222-2222-222222222221",
+    "category": "nha",
+    "title": "Bán nhà phố liên kế đường Võ Nguyên Giáp, TP Trà Vinh",
+    "address": "Phường Trà Vinh, TP. Trà Vinh",
+    "price": 2500000000,
+    "attributes": {
+      "area": 100,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "direction": "Đông Nam",
+      "legal": "Sổ hồng riêng",
+      "description": "Nhà phố liên kế thiết kế hiện đại, khu dân cư an ninh, phù hợp an cư hoặc đầu tư.",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBkH3AYX5MrpWjt0snzYlgK8fLPrupR3ibSoxYSTJKFbDlusQS2_kfuaOpkSz0uYIdnBbfjmxOwDhXPfuNBK-5KR3p8oSYTzjvw0gTVGR4tzvN8f-9m-xbchIasS93NSEAxh634Ay8tX9GZbPo7KUtWFCZLZn70n5mVT5S4zs7OwXRfiWigHZtPY_3Tm9-oZkDSPrFPAxUd4vXrDG-gR-GW3R1IjKlZM8xJVmv0WUmk7FV8WLDIU3VX39UCLRoRpPA_modL10Ugt20",
+      "ward": "phuong-tra-vinh",
+      "transaction": "sale",
+      "houseType": "lau"
+    }
+  },
+  {
+    "id": "22222222-2222-2222-2222-222222222222",
+    "category": "dat",
+    "title": "Đất nền dự án khu dân cư mới, Cầu Ngang",
+    "address": "Phường Hòa Thuận, TP. Trà Vinh",
+    "price": 1200000000,
+    "attributes": {
+      "area": 150,
+      "legal": "Thổ cư 100%",
+      "description": "Đất nền vuông vức, đường nhựa rộng, thích hợp xây nhà ở hoặc đầu tư dài hạn.",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAUpxqUcNkJwe5SMvsATCUzNqKop1xaUKndLnxuDUCFODFiC0RbTczw45KfAAG6grxL3YLjd6TBF8tpAVViSGZsZYFIRb2uO902fO8ubE3YiybbfKyL_XlicFvzF-I6bVugqKQ1gaTc17i68sFAXbzY4cB_BhMYo8QDYmC-Dt9SLwdeaRHXJnlLQTNo0Bbj_PqybuMtecsv5GXtriadj-J9MMZtW1xnNZgKVDvCW-4dixEjQViaIpOu4Vnrm4Yu0aX-dYmM-GxlAiU",
+      "ward": "phuong-hoa-thuan",
+      "transaction": "sale"
+    }
+  },
+  {
+    "id": "22222222-2222-2222-2222-222222222223",
+    "category": "tro",
+    "title": "NHÀ TRỌ THANH TRÚC - TRỐNG 2 PHÒNG",
+    "address": "Hẻm 42, Đường Điện Biên Phủ, Phường Nguyệt Hóa, TP. Trà Vinh",
+    "price": 1200000,
+    "attributes": {
+      "area": 20,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "direction": "Đông Nam",
+      "transaction": "rent",
+      "description": "Phòng sạch sẽ, có gác lửng, toilet riêng, khu vực yên tĩnh và gần Đại học Trà Vinh.",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuB9ef8-dberHibnQphjmNBcX1CWvOns0v5CdHRMuieROkgN1ruRBH2m5orpxiltXWsrnYy4OjnAJ1ZDFYlyQIbP4-RpZHN28Khpy_tKrWj48uWxXo3z0raX0j_Yw-hzjaQbDAMJVTQNw4new2hiLaRpz2K-hgHan5YDKB0gq-R7hCoqX9TJBOa77SfQamcPqd0ohYASG88UF5u8qHBg6OYZQmQxOV3Uk5omAtmxm2r5thmGWdkFhaDEqK086M4HiygSHqsCVYdRq4E",
+      "ward": "phuong-nguyet-hoa",
+      "rooms": [
+        {
+          "label": "Phòng B.01",
+          "price": 1200000,
+          "available": true
+        },
+        {
+          "label": "Phòng B.02",
+          "price": 1200000,
+          "available": false
+        }
+      ],
+      "amenities": [
+        "Giường",
+        "Quạt trần",
+        "Tủ quần áo",
+        "Wifi",
+        "Nước nóng"
+      ],
+      "costs": {
+        "electricity": {
+          "value": "3.500đ/kWh"
+        },
+        "water": {
+          "value": "50.000đ/người/tháng"
+        },
+        "service": {
+          "value": "80.000đ/tháng"
+        },
+        "parking": {
+          "value": "40.000đ/xe/tháng"
+        }
+      },
+      "conditions": {
+        "toilet": "Khép kín",
+        "hours": "Tự do 24/7",
+        "washer": "Giặt chung khu vực",
+        "window": "Có cửa sổ thoáng",
+        "balcony": "Không có",
+        "pets": "Không nuôi",
+        "parking": "Xe máy",
+        "ev": "Không"
+      },
+      "summary": {
+        "location": "Tọa lạc tại hẻm 42 đường Điện Biên Phủ, Phường Nguyệt Hóa — gần Đại học Trà Vinh và các tiện ích xung quanh.",
+        "amenities": "Phòng thoáng mát, nội thất cơ bản đủ dùng, nước nóng riêng từng phòng, wifi tốc độ cao.",
+        "convenience": "Khu vực yên tĩnh, chủ nhà thân thiện, phù hợp sinh viên. Hẻm thông xe máy, gần chợ và siêu thị."
+      }
+    }
+  },
+  {
+    "id": "33333333-3333-3333-3333-333333333301",
+    "category": "tro",
+    "title": "Nhà trọ Điện Biên Phủ — sát ĐH Trà Vinh",
+    "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+    "price": 1500000,
+    "attributes": {
+      "ward": "phuong-nguyet-hoa",
+      "area": 18,
+      "transaction": "rent",
+      "description": "Phòng trọ sạch sẽ, gần Đại học Trà Vinh, toilet khép kín, an ninh tốt.",
+      "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80",
+      "rooms": [
+        {
+          "label": "Phòng P.01",
+          "price": 1500000,
+          "available": true
+        },
+        {
+          "label": "Phòng P.02",
+          "price": 1500000,
+          "available": false
+        },
+        {
+          "label": "Phòng P.03",
+          "price": 1600000,
+          "available": true
+        }
+      ],
+      "amenities": [
+        "Giường",
+        "Tủ lạnh",
+        "Máy lạnh",
+        "Wifi",
+        "Nước nóng",
+        "Tủ quần áo",
+        "Gác"
+      ],
+      "costs": {
+        "electricity": {
+          "value": "3.500đ/kWh"
+        },
+        "water": {
+          "value": "60.000đ/người/tháng"
+        },
+        "service": {
+          "value": "100.000đ/tháng"
+        },
+        "parking": {
+          "value": "50.000đ/xe/tháng"
+        }
+      },
+      "conditions": {
+        "toilet": "Khép kín",
+        "hours": "Tự do 24/7",
+        "washer": "Giặt chung khu vực",
+        "window": "Có cửa sổ thoáng",
+        "balcony": "Không có",
+        "pets": "Không nuôi",
+        "parking": "Xe máy",
+        "ev": "Không"
+      },
+      "summary": {
+        "location": "Tọa lạc tại hẻm yên tĩnh đường Điện Biên Phủ, Phường Nguyệt Hóa — chỉ 5 phút đến Đại học Trà Vinh và gần các quán ăn, tiệm tạp hóa.",
+        "amenities": "Phòng đủ nội thất cơ bản gồm giường, tủ lạnh, máy lạnh và wifi tốc độ cao. Gác lửng mở rộng không gian lưu trữ.",
+        "convenience": "An ninh tốt, chủ nhà thân thiện, phù hợp sinh viên và người đi làm. Hẻm thông xe máy, gần trường và bệnh viện."
+      }
+    }
+  },
+  {
+    "id": "33333333-3333-3333-3333-333333333302",
+    "category": "tro",
+    "title": "Phòng trọ Hòa Thuận — nội thất đầy đủ",
+    "address": "Phường Hòa Thuận, TP. Trà Vinh",
+    "price": 2000000,
+    "attributes": {
+      "ward": "phuong-hoa-thuan",
+      "area": 22,
+      "transaction": "rent",
+      "description": "Phòng trọ mới xây, đầy đủ nội thất, khu vực yên tĩnh, gần chợ và siêu thị Hòa Thuận.",
+      "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+      "rooms": [
+        {
+          "label": "Phòng A1",
+          "price": 2000000,
+          "available": true
+        },
+        {
+          "label": "Phòng A2",
+          "price": 2000000,
+          "available": true
+        },
+        {
+          "label": "Phòng A3",
+          "price": 2200000,
+          "available": false
+        }
+      ],
+      "amenities": [
+        "Giường",
+        "Tủ lạnh",
+        "Máy lạnh",
+        "Wifi",
+        "Nước nóng",
+        "Tủ quần áo",
+        "Kệ bếp"
+      ],
+      "costs": {
+        "electricity": {
+          "value": "3.500đ/kWh"
+        },
+        "water": {
+          "value": "50.000đ/người/tháng"
+        },
+        "service": {
+          "value": "Miễn phí",
+          "free": true
+        },
+        "parking": {
+          "value": "60.000đ/xe/tháng"
+        }
+      },
+      "conditions": {
+        "toilet": "Khép kín",
+        "hours": "Tự do",
+        "washer": "Máy giặt chung",
+        "window": "Có cửa sổ",
+        "balcony": "Có ban công nhỏ",
+        "pets": "Không nuôi",
+        "parking": "Xe máy, xe đạp",
+        "ev": "Có chỗ sạc"
+      },
+      "summary": {
+        "location": "Nằm trên đường chính khu vực Phường Hòa Thuận, cách chợ Hòa Thuận 3 phút đi bộ, gần siêu thị và trường tiểu học.",
+        "amenities": "Phòng mới xây năm 2023, nội thất đầy đủ và hiện đại. Máy lạnh Daikin tiết kiệm điện, nước nóng riêng từng phòng.",
+        "convenience": "Khu dân cư văn minh, hàng xóm thân thiện. Phù hợp cặp đôi hoặc người đi làm. Có máy giặt chung và bãi giữ xe an toàn."
+      }
+    }
+  }
+]

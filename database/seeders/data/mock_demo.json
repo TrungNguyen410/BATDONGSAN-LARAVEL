@@ -1,0 +1,1242 @@
+{
+  "brokers": [
+    {
+      "username": "toan",
+      "fullName": "Nguyễn Văn Toàn",
+      "email": "toan@congtinland.vn",
+      "phone": "0912345678",
+      "status": "ACTIVE",
+      "facebookUrl": "https://facebook.com/toan.congtinland"
+    },
+    {
+      "username": "linh",
+      "fullName": "Trần Mỹ Linh",
+      "email": "linh@congtinland.vn",
+      "phone": "0908899777",
+      "status": "ACTIVE",
+      "facebookUrl": "https://facebook.com/linh.congtinland"
+    },
+    {
+      "username": "khang",
+      "fullName": "Lê Minh Khang",
+      "email": "khang@congtinland.vn",
+      "phone": "0934567890",
+      "status": "ACTIVE",
+      "facebookUrl": "https://facebook.com/khang.congtinland"
+    },
+    {
+      "username": "huy",
+      "fullName": "Phạm Quốc Huy",
+      "email": "huy@congtinland.vn",
+      "phone": "0987654321",
+      "status": "ACTIVE",
+      "facebookUrl": "https://facebook.com/huy.congtinland"
+    },
+    {
+      "username": "nam",
+      "fullName": "Võ Hoàng Nam",
+      "email": "nam@congtinland.vn",
+      "phone": "0923456789",
+      "status": "ACTIVE",
+      "facebookUrl": "https://facebook.com/nam.congtinland"
+    }
+  ],
+  "properties": [
+    {
+      "mockId": "p-586",
+      "brokerEmail": "toan@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà phố 1 trệt 2 lầu, KDC 586",
+      "address": "Phường Trà Vinh, TP. Trà Vinh",
+      "price": 3650000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 0,
+      "attributes": {
+        "ward": "phuong-tra-vinh",
+        "transaction": "sale",
+        "area": 100,
+        "size": "5 x 20m",
+        "length": 5,
+        "width": 20,
+        "bedrooms": 4,
+        "direction": "Đông Nam",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà mới xây, thiết kế hiện đại, nội thất cao cấp. Khu dân cư an ninh, gần trường học, chợ và bệnh viện.",
+        "amenities": [
+          "Sân để xe",
+          "Tủ bếp",
+          "Máy bơm nước",
+          "Cửa bảo vệ"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại trung tâm Phường Trà Vinh, thuận tiện di chuyển đến chợ, trường học và các tiện ích đô thị.",
+          "amenities": "Nội thất cao cấp, thiết kế hiện đại với phòng bếp rộng rãi và khu vệ sinh khép kín.",
+          "convenience": "Khu dân cư văn minh, an ninh 24/7, phù hợp cho gia đình và nhà đầu tư dài hạn."
+        }
+      }
+    },
+    {
+      "mockId": "p-586-v1",
+      "brokerEmail": "toan@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà phố 1 trệt 2 lầu, KDC 586 (khu 2)",
+      "address": "Phường Trà Vinh, TP. Trà Vinh",
+      "price": 3650000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 8,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 100,
+        "size": "5 x 20m",
+        "length": 5,
+        "width": 20,
+        "bedrooms": 4,
+        "direction": "Đông Nam",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà mới xây, thiết kế hiện đại, nội thất cao cấp. Khu dân cư an ninh, gần trường học, chợ và bệnh viện.",
+        "amenities": [
+          "Sân để xe",
+          "Tủ bếp",
+          "Máy bơm nước",
+          "Cửa bảo vệ"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại trung tâm Phường Trà Vinh, thuận tiện di chuyển đến chợ, trường học và các tiện ích đô thị.",
+          "amenities": "Nội thất cao cấp, thiết kế hiện đại với phòng bếp rộng rãi và khu vệ sinh khép kín.",
+          "convenience": "Khu dân cư văn minh, an ninh 24/7, phù hợp cho gia đình và nhà đầu tư dài hạn."
+        }
+      }
+    },
+    {
+      "mockId": "p-586-v2",
+      "brokerEmail": "toan@congtinland.vn",
+      "category": "dat",
+      "title": "Nhà phố 1 trệt 2 lầu, KDC 586 (khu 3)",
+      "address": "Phường Trà Vinh, TP. Trà Vinh",
+      "price": 3650000000,
+      "status": "RENTED",
+      "createdDaysAgo": 16,
+      "attributes": {
+        "ward": "phuong-nguyet-hoa",
+        "transaction": "sale",
+        "area": 100,
+        "size": "5 x 20m",
+        "length": 5,
+        "width": 20,
+        "bedrooms": 4,
+        "direction": "Đông Nam",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà mới xây, thiết kế hiện đại, nội thất cao cấp. Khu dân cư an ninh, gần trường học, chợ và bệnh viện.",
+        "amenities": [
+          "Sân để xe",
+          "Tủ bếp",
+          "Máy bơm nước",
+          "Cửa bảo vệ"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại trung tâm Phường Trà Vinh, thuận tiện di chuyển đến chợ, trường học và các tiện ích đô thị.",
+          "amenities": "Nội thất cao cấp, thiết kế hiện đại với phòng bếp rộng rãi và khu vệ sinh khép kín.",
+          "convenience": "Khu dân cư văn minh, an ninh 24/7, phù hợp cho gia đình và nhà đầu tư dài hạn."
+        }
+      }
+    },
+    {
+      "mockId": "p-ql53",
+      "brokerEmail": "linh@congtinland.vn",
+      "category": "dat",
+      "title": "Đất nền mặt tiền Quốc lộ 53",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 2250000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 24,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 150,
+        "size": "5 x 30m",
+        "length": 5,
+        "width": 30,
+        "bedrooms": 0,
+        "direction": "Tây Nam",
+        "legal": "Thổ cư",
+        "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Lô đất vuông vức, mặt tiền rộng, thuận tiện kinh doanh hoặc xây nhà ở lâu dài.",
+        "summary": {
+          "location": "Mặt tiền Quốc lộ 53, khu vực Phường Long Đức có hạ tầng đang phát triển mạnh.",
+          "amenities": "Đất thổ cư 100%, pháp lý rõ ràng, không vướng quy hoạch.",
+          "convenience": "Giao thông thuận tiện, gần khu công nghiệp và trung tâm thương mại."
+        }
+      }
+    },
+    {
+      "mockId": "p-ql53-v1",
+      "brokerEmail": "linh@congtinland.vn",
+      "category": "nha",
+      "title": "Đất nền mặt tiền Quốc lộ 53 (khu 2)",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 2250000000,
+      "status": "RENTED",
+      "createdDaysAgo": 32,
+      "attributes": {
+        "ward": "phuong-tra-vinh",
+        "transaction": "sale",
+        "area": 150,
+        "size": "5 x 30m",
+        "length": 5,
+        "width": 30,
+        "bedrooms": 0,
+        "direction": "Tây Nam",
+        "legal": "Thổ cư",
+        "image": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Lô đất vuông vức, mặt tiền rộng, thuận tiện kinh doanh hoặc xây nhà ở lâu dài.",
+        "summary": {
+          "location": "Mặt tiền Quốc lộ 53, khu vực Phường Long Đức có hạ tầng đang phát triển mạnh.",
+          "amenities": "Đất thổ cư 100%, pháp lý rõ ràng, không vướng quy hoạch.",
+          "convenience": "Giao thông thuận tiện, gần khu công nghiệp và trung tâm thương mại."
+        }
+      }
+    },
+    {
+      "mockId": "p-ql53-v2",
+      "brokerEmail": "linh@congtinland.vn",
+      "category": "dat",
+      "title": "Đất nền mặt tiền Quốc lộ 53 (khu 3)",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 2250000000,
+      "status": "SOLD",
+      "createdDaysAgo": 40,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 150,
+        "size": "5 x 30m",
+        "length": 5,
+        "width": 30,
+        "bedrooms": 0,
+        "direction": "Tây Nam",
+        "legal": "Thổ cư",
+        "image": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Lô đất vuông vức, mặt tiền rộng, thuận tiện kinh doanh hoặc xây nhà ở lâu dài.",
+        "summary": {
+          "location": "Mặt tiền Quốc lộ 53, khu vực Phường Long Đức có hạ tầng đang phát triển mạnh.",
+          "amenities": "Đất thổ cư 100%, pháp lý rõ ràng, không vướng quy hoạch.",
+          "convenience": "Giao thông thuận tiện, gần khu công nghiệp và trung tâm thương mại."
+        }
+      }
+    },
+    {
+      "mockId": "p-mc",
+      "brokerEmail": "khang@congtinland.vn",
+      "category": "nha",
+      "title": "Căn hộ Chung cư Minh Châu",
+      "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+      "price": 12000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 48,
+      "attributes": {
+        "ward": "phuong-nguyet-hoa",
+        "transaction": "rent",
+        "area": 72,
+        "size": "2PN",
+        "bedrooms": 2,
+        "direction": "Đông",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Căn hộ đủ nội thất, ban công thoáng, phù hợp gia đình trẻ hoặc chuyên gia làm việc tại trung tâm.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Bếp từ"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại Phường Nguyệt Hóa, gần trung tâm thương mại và các tiện ích đô thị.",
+          "amenities": "Đầy đủ nội thất hiện đại, ban công đón gió Đông thoáng mát.",
+          "convenience": "Phù hợp gia đình trẻ hoặc chuyên gia, bảo vệ 24/7, thang máy."
+        }
+      }
+    },
+    {
+      "mockId": "p-mc-v1",
+      "brokerEmail": "khang@congtinland.vn",
+      "category": "nha",
+      "title": "Căn hộ Chung cư Minh Châu (khu 2)",
+      "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+      "price": 12000000,
+      "status": "HIDDEN",
+      "createdDaysAgo": 56,
+      "attributes": {
+        "ward": "phuong-hoa-thuan",
+        "transaction": "rent",
+        "area": 72,
+        "size": "2PN",
+        "bedrooms": 2,
+        "direction": "Đông",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Căn hộ đủ nội thất, ban công thoáng, phù hợp gia đình trẻ hoặc chuyên gia làm việc tại trung tâm.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Bếp từ"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại Phường Nguyệt Hóa, gần trung tâm thương mại và các tiện ích đô thị.",
+          "amenities": "Đầy đủ nội thất hiện đại, ban công đón gió Đông thoáng mát.",
+          "convenience": "Phù hợp gia đình trẻ hoặc chuyên gia, bảo vệ 24/7, thang máy."
+        }
+      }
+    },
+    {
+      "mockId": "p-mc-v2",
+      "brokerEmail": "khang@congtinland.vn",
+      "category": "dat",
+      "title": "Căn hộ Chung cư Minh Châu (khu 3)",
+      "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+      "price": 12000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 64,
+      "attributes": {
+        "ward": "phuong-tra-vinh",
+        "transaction": "rent",
+        "area": 72,
+        "size": "2PN",
+        "bedrooms": 2,
+        "direction": "Đông",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Căn hộ đủ nội thất, ban công thoáng, phù hợp gia đình trẻ hoặc chuyên gia làm việc tại trung tâm.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Bếp từ"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại Phường Nguyệt Hóa, gần trung tâm thương mại và các tiện ích đô thị.",
+          "amenities": "Đầy đủ nội thất hiện đại, ban công đón gió Đông thoáng mát.",
+          "convenience": "Phù hợp gia đình trẻ hoặc chuyên gia, bảo vệ 24/7, thang máy."
+        }
+      }
+    },
+    {
+      "mockId": "p-pg",
+      "brokerEmail": "huy@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà phố khu dân cư Phú Gia",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 4200000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 72,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 120,
+        "size": "6 x 20m",
+        "length": 6,
+        "width": 20,
+        "bedrooms": 4,
+        "direction": "Nam",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà góc hai mặt tiền, khu dân cư hoàn thiện hạ tầng, thích hợp vừa ở vừa kinh doanh.",
+        "amenities": [
+          "Sân vườn",
+          "Gara xe hơi",
+          "Sân thượng",
+          "Hệ thống camera"
+        ],
+        "summary": {
+          "location": "Khu dân cư Phú Gia tại Phường Long Đức, hạ tầng hoàn thiện, đường nội bộ trải nhựa.",
+          "amenities": "Nhà góc hai mặt tiền, thông gió tự nhiên, diện tích sử dụng rộng rãi.",
+          "convenience": "Thích hợp vừa ở vừa kinh doanh, gần chợ và trường học."
+        }
+      }
+    },
+    {
+      "mockId": "p-pg-v1",
+      "brokerEmail": "huy@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà phố khu dân cư Phú Gia (khu 2)",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 4200000000,
+      "status": "RENTED",
+      "createdDaysAgo": 80,
+      "attributes": {
+        "ward": "phuong-nguyet-hoa",
+        "transaction": "sale",
+        "area": 120,
+        "size": "6 x 20m",
+        "length": 6,
+        "width": 20,
+        "bedrooms": 4,
+        "direction": "Nam",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà góc hai mặt tiền, khu dân cư hoàn thiện hạ tầng, thích hợp vừa ở vừa kinh doanh.",
+        "amenities": [
+          "Sân vườn",
+          "Gara xe hơi",
+          "Sân thượng",
+          "Hệ thống camera"
+        ],
+        "summary": {
+          "location": "Khu dân cư Phú Gia tại Phường Long Đức, hạ tầng hoàn thiện, đường nội bộ trải nhựa.",
+          "amenities": "Nhà góc hai mặt tiền, thông gió tự nhiên, diện tích sử dụng rộng rãi.",
+          "convenience": "Thích hợp vừa ở vừa kinh doanh, gần chợ và trường học."
+        }
+      }
+    },
+    {
+      "mockId": "p-pg-v2",
+      "brokerEmail": "huy@congtinland.vn",
+      "category": "dat",
+      "title": "Nhà phố khu dân cư Phú Gia (khu 3)",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 4200000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 88,
+      "attributes": {
+        "ward": "phuong-hoa-thuan",
+        "transaction": "sale",
+        "area": 120,
+        "size": "6 x 20m",
+        "length": 6,
+        "width": 20,
+        "bedrooms": 4,
+        "direction": "Nam",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà góc hai mặt tiền, khu dân cư hoàn thiện hạ tầng, thích hợp vừa ở vừa kinh doanh.",
+        "amenities": [
+          "Sân vườn",
+          "Gara xe hơi",
+          "Sân thượng",
+          "Hệ thống camera"
+        ],
+        "summary": {
+          "location": "Khu dân cư Phú Gia tại Phường Long Đức, hạ tầng hoàn thiện, đường nội bộ trải nhựa.",
+          "amenities": "Nhà góc hai mặt tiền, thông gió tự nhiên, diện tích sử dụng rộng rãi.",
+          "convenience": "Thích hợp vừa ở vừa kinh doanh, gần chợ và trường học."
+        }
+      }
+    },
+    {
+      "mockId": "p-vuon",
+      "brokerEmail": "linh@congtinland.vn",
+      "category": "dat",
+      "title": "Đất vườn Long Đức",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 1350000000,
+      "status": "RENTED",
+      "createdDaysAgo": 96,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 300,
+        "size": "10 x 30m",
+        "length": 10,
+        "width": 30,
+        "bedrooms": 0,
+        "direction": "Tây",
+        "legal": "Đất cây lâu năm",
+        "image": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Khu đất yên tĩnh, đường xe hơi, phù hợp làm nhà vườn hoặc đầu tư dài hạn."
+      }
+    },
+    {
+      "mockId": "p-vuon-v1",
+      "brokerEmail": "linh@congtinland.vn",
+      "category": "nha",
+      "title": "Đất vườn Long Đức (khu 2)",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 1350000000,
+      "status": "SOLD",
+      "createdDaysAgo": 104,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 300,
+        "size": "10 x 30m",
+        "length": 10,
+        "width": 30,
+        "bedrooms": 0,
+        "direction": "Tây",
+        "legal": "Đất cây lâu năm",
+        "image": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Khu đất yên tĩnh, đường xe hơi, phù hợp làm nhà vườn hoặc đầu tư dài hạn."
+      }
+    },
+    {
+      "mockId": "p-vuon-v2",
+      "brokerEmail": "linh@congtinland.vn",
+      "category": "dat",
+      "title": "Đất vườn Long Đức (khu 3)",
+      "address": "Phường Long Đức, TP. Trà Vinh",
+      "price": 1350000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 112,
+      "attributes": {
+        "ward": "phuong-nguyet-hoa",
+        "transaction": "sale",
+        "area": 300,
+        "size": "10 x 30m",
+        "length": 10,
+        "width": 30,
+        "bedrooms": 0,
+        "direction": "Tây",
+        "legal": "Đất cây lâu năm",
+        "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Khu đất yên tĩnh, đường xe hơi, phù hợp làm nhà vườn hoặc đầu tư dài hạn."
+      }
+    },
+    {
+      "mockId": "p-cau-ke",
+      "brokerEmail": "toan@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà mới đường Nguyễn Đáng",
+      "address": "Phường Hòa Thuận, TP. Trà Vinh",
+      "price": 2980000000,
+      "status": "HIDDEN",
+      "createdDaysAgo": 120,
+      "attributes": {
+        "ward": "phuong-hoa-thuan",
+        "transaction": "sale",
+        "area": 80,
+        "size": "4 x 20m",
+        "length": 4,
+        "width": 20,
+        "bedrooms": 3,
+        "direction": "Bắc",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà hoàn thiện, khu dân cư hiện hữu, pháp lý rõ ràng và bàn giao nhanh."
+      }
+    },
+    {
+      "mockId": "p-cau-ke-v1",
+      "brokerEmail": "toan@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà mới đường Nguyễn Đáng (khu 2)",
+      "address": "Phường Hòa Thuận, TP. Trà Vinh",
+      "price": 2980000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 128,
+      "attributes": {
+        "ward": "phuong-tra-vinh",
+        "transaction": "sale",
+        "area": 80,
+        "size": "4 x 20m",
+        "length": 4,
+        "width": 20,
+        "bedrooms": 3,
+        "direction": "Bắc",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà hoàn thiện, khu dân cư hiện hữu, pháp lý rõ ràng và bàn giao nhanh."
+      }
+    },
+    {
+      "mockId": "p-cau-ke-v2",
+      "brokerEmail": "toan@congtinland.vn",
+      "category": "dat",
+      "title": "Nhà mới đường Nguyễn Đáng (khu 3)",
+      "address": "Phường Hòa Thuận, TP. Trà Vinh",
+      "price": 2980000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 136,
+      "attributes": {
+        "ward": "phuong-long-duc",
+        "transaction": "sale",
+        "area": 80,
+        "size": "4 x 20m",
+        "length": 4,
+        "width": 20,
+        "bedrooms": 3,
+        "direction": "Bắc",
+        "legal": "Sổ hồng riêng",
+        "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Nhà hoàn thiện, khu dân cư hiện hữu, pháp lý rõ ràng và bàn giao nhanh."
+      }
+    },
+    {
+      "mockId": "p-tro-dbp",
+      "brokerEmail": "khang@congtinland.vn",
+      "category": "tro",
+      "title": "Nhà trọ Điện Biên Phủ — sát ĐH Trà Vinh",
+      "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+      "price": 1500000,
+      "status": "RENTED",
+      "createdDaysAgo": 144,
+      "attributes": {
+        "ward": "phuong-nguyet-hoa",
+        "transaction": "rent",
+        "area": 18,
+        "size": "18m²",
+        "bedrooms": 1,
+        "direction": "Đông Nam",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Phòng trọ sạch sẽ, gần Đại học Trà Vinh, toilet khép kín, an ninh tốt.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Gác"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại hẻm yên tĩnh đường Điện Biên Phủ, Phường Nguyệt Hóa — chỉ 5 phút đến Đại học Trà Vinh và gần các quán ăn, tiệm tạp hóa.",
+          "amenities": "Phòng đủ nội thất cơ bản gồm giường, tủ lạnh, máy lạnh và wifi tốc độ cao. Gác lửng mở rộng không gian lưu trữ.",
+          "convenience": "An ninh tốt, chủ nhà thân thiện, phù hợp sinh viên và người đi làm. Hẻm thông xe máy, gần trường và bệnh viện."
+        },
+        "rooms": [
+          {
+            "label": "Phòng P.01",
+            "price": 1500000,
+            "available": true
+          },
+          {
+            "label": "Phòng P.02",
+            "price": 1500000,
+            "available": false
+          },
+          {
+            "label": "Phòng P.03",
+            "price": 1600000,
+            "available": true
+          }
+        ],
+        "costs": {
+          "electricity": {
+            "value": "3.500đ/kWh"
+          },
+          "water": {
+            "value": "60.000đ/người/tháng"
+          },
+          "service": {
+            "value": "100.000đ/tháng"
+          },
+          "parking": {
+            "value": "50.000đ/xe/tháng"
+          }
+        },
+        "conditions": {
+          "toilet": "Khép kín",
+          "hours": "Tự do 24/7",
+          "washer": "Giặt chung khu vực",
+          "window": "Có cửa sổ thoáng",
+          "balcony": "Không có",
+          "pets": "Không nuôi",
+          "parking": "Xe máy",
+          "ev": "Không"
+        }
+      }
+    },
+    {
+      "mockId": "p-tro-dbp-v1",
+      "brokerEmail": "khang@congtinland.vn",
+      "category": "nha",
+      "title": "Nhà trọ Điện Biên Phủ — sát ĐH Trà Vinh (khu 2)",
+      "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+      "price": 1500000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 152,
+      "attributes": {
+        "ward": "phuong-hoa-thuan",
+        "transaction": "rent",
+        "area": 18,
+        "size": "18m²",
+        "bedrooms": 1,
+        "direction": "Đông Nam",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Phòng trọ sạch sẽ, gần Đại học Trà Vinh, toilet khép kín, an ninh tốt.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Gác"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại hẻm yên tĩnh đường Điện Biên Phủ, Phường Nguyệt Hóa — chỉ 5 phút đến Đại học Trà Vinh và gần các quán ăn, tiệm tạp hóa.",
+          "amenities": "Phòng đủ nội thất cơ bản gồm giường, tủ lạnh, máy lạnh và wifi tốc độ cao. Gác lửng mở rộng không gian lưu trữ.",
+          "convenience": "An ninh tốt, chủ nhà thân thiện, phù hợp sinh viên và người đi làm. Hẻm thông xe máy, gần trường và bệnh viện."
+        },
+        "rooms": [
+          {
+            "label": "Phòng P.01",
+            "price": 1500000,
+            "available": true
+          },
+          {
+            "label": "Phòng P.02",
+            "price": 1500000,
+            "available": false
+          },
+          {
+            "label": "Phòng P.03",
+            "price": 1600000,
+            "available": true
+          }
+        ],
+        "costs": {
+          "electricity": {
+            "value": "3.500đ/kWh"
+          },
+          "water": {
+            "value": "60.000đ/người/tháng"
+          },
+          "service": {
+            "value": "100.000đ/tháng"
+          },
+          "parking": {
+            "value": "50.000đ/xe/tháng"
+          }
+        },
+        "conditions": {
+          "toilet": "Khép kín",
+          "hours": "Tự do 24/7",
+          "washer": "Giặt chung khu vực",
+          "window": "Có cửa sổ thoáng",
+          "balcony": "Không có",
+          "pets": "Không nuôi",
+          "parking": "Xe máy",
+          "ev": "Không"
+        }
+      }
+    },
+    {
+      "mockId": "p-tro-dbp-v2",
+      "brokerEmail": "khang@congtinland.vn",
+      "category": "dat",
+      "title": "Nhà trọ Điện Biên Phủ — sát ĐH Trà Vinh (khu 3)",
+      "address": "Phường Nguyệt Hóa, TP. Trà Vinh",
+      "price": 1500000,
+      "status": "RENTED",
+      "createdDaysAgo": 160,
+      "attributes": {
+        "ward": "phuong-tra-vinh",
+        "transaction": "rent",
+        "area": 18,
+        "size": "18m²",
+        "bedrooms": 1,
+        "direction": "Đông Nam",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Phòng trọ sạch sẽ, gần Đại học Trà Vinh, toilet khép kín, an ninh tốt.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Gác"
+        ],
+        "summary": {
+          "location": "Tọa lạc tại hẻm yên tĩnh đường Điện Biên Phủ, Phường Nguyệt Hóa — chỉ 5 phút đến Đại học Trà Vinh và gần các quán ăn, tiệm tạp hóa.",
+          "amenities": "Phòng đủ nội thất cơ bản gồm giường, tủ lạnh, máy lạnh và wifi tốc độ cao. Gác lửng mở rộng không gian lưu trữ.",
+          "convenience": "An ninh tốt, chủ nhà thân thiện, phù hợp sinh viên và người đi làm. Hẻm thông xe máy, gần trường và bệnh viện."
+        },
+        "rooms": [
+          {
+            "label": "Phòng P.01",
+            "price": 1500000,
+            "available": true
+          },
+          {
+            "label": "Phòng P.02",
+            "price": 1500000,
+            "available": false
+          },
+          {
+            "label": "Phòng P.03",
+            "price": 1600000,
+            "available": true
+          }
+        ],
+        "costs": {
+          "electricity": {
+            "value": "3.500đ/kWh"
+          },
+          "water": {
+            "value": "60.000đ/người/tháng"
+          },
+          "service": {
+            "value": "100.000đ/tháng"
+          },
+          "parking": {
+            "value": "50.000đ/xe/tháng"
+          }
+        },
+        "conditions": {
+          "toilet": "Khép kín",
+          "hours": "Tự do 24/7",
+          "washer": "Giặt chung khu vực",
+          "window": "Có cửa sổ thoáng",
+          "balcony": "Không có",
+          "pets": "Không nuôi",
+          "parking": "Xe máy",
+          "ev": "Không"
+        }
+      }
+    },
+    {
+      "mockId": "p-tro-hoa-thuan",
+      "brokerEmail": "nam@congtinland.vn",
+      "category": "tro",
+      "title": "Phòng trọ Hòa Thuận — nội thất đầy đủ",
+      "address": "Phường Hòa Thuận, TP. Trà Vinh",
+      "price": 2000000,
+      "status": "SOLD",
+      "createdDaysAgo": 168,
+      "attributes": {
+        "ward": "phuong-hoa-thuan",
+        "transaction": "rent",
+        "area": 22,
+        "size": "22m²",
+        "bedrooms": 1,
+        "direction": "Nam",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Phòng trọ mới xây, đầy đủ nội thất, khu vực yên tĩnh, gần chợ và siêu thị Hòa Thuận.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Kệ bếp"
+        ],
+        "summary": {
+          "location": "Nằm trên đường chính khu vực Phường Hòa Thuận, cách chợ Hòa Thuận 3 phút đi bộ, gần siêu thị và trường tiểu học.",
+          "amenities": "Phòng mới xây năm 2023, nội thất đầy đủ và hiện đại. Máy lạnh Daikin tiết kiệm điện, nước nóng riêng từng phòng.",
+          "convenience": "Khu dân cư văn minh, hàng xóm thân thiện. Phù hợp cặp đôi hoặc người đi làm. Có máy giặt chung và bãi giữ xe an toàn."
+        },
+        "rooms": [
+          {
+            "label": "Phòng A1",
+            "price": 2000000,
+            "available": true
+          },
+          {
+            "label": "Phòng A2",
+            "price": 2000000,
+            "available": true
+          },
+          {
+            "label": "Phòng A3",
+            "price": 2200000,
+            "available": false
+          }
+        ],
+        "costs": {
+          "electricity": {
+            "value": "3.500đ/kWh"
+          },
+          "water": {
+            "value": "50.000đ/người/tháng"
+          },
+          "service": {
+            "value": "Miễn phí",
+            "free": true
+          },
+          "parking": {
+            "value": "60.000đ/xe/tháng"
+          }
+        },
+        "conditions": {
+          "toilet": "Khép kín",
+          "hours": "Tự do",
+          "washer": "Máy giặt chung",
+          "window": "Có cửa sổ",
+          "balcony": "Có ban công nhỏ",
+          "pets": "Không nuôi",
+          "parking": "Xe máy, xe đạp",
+          "ev": "Có chỗ sạc"
+        }
+      }
+    },
+    {
+      "mockId": "p-tro-hoa-thuan-v1",
+      "brokerEmail": "nam@congtinland.vn",
+      "category": "nha",
+      "title": "Phòng trọ Hòa Thuận — nội thất đầy đủ (khu 2)",
+      "address": "Phường Hòa Thuận, TP. Trà Vinh",
+      "price": 2000000,
+      "status": "AVAILABLE",
+      "createdDaysAgo": 176,
+      "attributes": {
+        "ward": "phuong-nguyet-hoa",
+        "transaction": "rent",
+        "area": 22,
+        "size": "22m²",
+        "bedrooms": 1,
+        "direction": "Nam",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Phòng trọ mới xây, đầy đủ nội thất, khu vực yên tĩnh, gần chợ và siêu thị Hòa Thuận.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Kệ bếp"
+        ],
+        "summary": {
+          "location": "Nằm trên đường chính khu vực Phường Hòa Thuận, cách chợ Hòa Thuận 3 phút đi bộ, gần siêu thị và trường tiểu học.",
+          "amenities": "Phòng mới xây năm 2023, nội thất đầy đủ và hiện đại. Máy lạnh Daikin tiết kiệm điện, nước nóng riêng từng phòng.",
+          "convenience": "Khu dân cư văn minh, hàng xóm thân thiện. Phù hợp cặp đôi hoặc người đi làm. Có máy giặt chung và bãi giữ xe an toàn."
+        },
+        "rooms": [
+          {
+            "label": "Phòng A1",
+            "price": 2000000,
+            "available": true
+          },
+          {
+            "label": "Phòng A2",
+            "price": 2000000,
+            "available": true
+          },
+          {
+            "label": "Phòng A3",
+            "price": 2200000,
+            "available": false
+          }
+        ],
+        "costs": {
+          "electricity": {
+            "value": "3.500đ/kWh"
+          },
+          "water": {
+            "value": "50.000đ/người/tháng"
+          },
+          "service": {
+            "value": "Miễn phí",
+            "free": true
+          },
+          "parking": {
+            "value": "60.000đ/xe/tháng"
+          }
+        },
+        "conditions": {
+          "toilet": "Khép kín",
+          "hours": "Tự do",
+          "washer": "Máy giặt chung",
+          "window": "Có cửa sổ",
+          "balcony": "Có ban công nhỏ",
+          "pets": "Không nuôi",
+          "parking": "Xe máy, xe đạp",
+          "ev": "Có chỗ sạc"
+        }
+      }
+    },
+    {
+      "mockId": "p-tro-hoa-thuan-v2",
+      "brokerEmail": "nam@congtinland.vn",
+      "category": "dat",
+      "title": "Phòng trọ Hòa Thuận — nội thất đầy đủ (khu 3)",
+      "address": "Phường Hòa Thuận, TP. Trà Vinh",
+      "price": 2000000,
+      "status": "HIDDEN",
+      "createdDaysAgo": 184,
+      "attributes": {
+        "ward": "phuong-hoa-thuan",
+        "transaction": "rent",
+        "area": 22,
+        "size": "22m²",
+        "bedrooms": 1,
+        "direction": "Nam",
+        "legal": "Hợp đồng thuê",
+        "image": "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80",
+        "images": [
+          "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=900&q=80"
+        ],
+        "description": "Phòng trọ mới xây, đầy đủ nội thất, khu vực yên tĩnh, gần chợ và siêu thị Hòa Thuận.",
+        "amenities": [
+          "Giường",
+          "Tủ lạnh",
+          "Máy lạnh",
+          "Wifi",
+          "Nước nóng",
+          "Tủ quần áo",
+          "Kệ bếp"
+        ],
+        "summary": {
+          "location": "Nằm trên đường chính khu vực Phường Hòa Thuận, cách chợ Hòa Thuận 3 phút đi bộ, gần siêu thị và trường tiểu học.",
+          "amenities": "Phòng mới xây năm 2023, nội thất đầy đủ và hiện đại. Máy lạnh Daikin tiết kiệm điện, nước nóng riêng từng phòng.",
+          "convenience": "Khu dân cư văn minh, hàng xóm thân thiện. Phù hợp cặp đôi hoặc người đi làm. Có máy giặt chung và bãi giữ xe an toàn."
+        },
+        "rooms": [
+          {
+            "label": "Phòng A1",
+            "price": 2000000,
+            "available": true
+          },
+          {
+            "label": "Phòng A2",
+            "price": 2000000,
+            "available": true
+          },
+          {
+            "label": "Phòng A3",
+            "price": 2200000,
+            "available": false
+          }
+        ],
+        "costs": {
+          "electricity": {
+            "value": "3.500đ/kWh"
+          },
+          "water": {
+            "value": "50.000đ/người/tháng"
+          },
+          "service": {
+            "value": "Miễn phí",
+            "free": true
+          },
+          "parking": {
+            "value": "60.000đ/xe/tháng"
+          }
+        },
+        "conditions": {
+          "toilet": "Khép kín",
+          "hours": "Tự do",
+          "washer": "Máy giặt chung",
+          "window": "Có cửa sổ",
+          "balcony": "Có ban công nhỏ",
+          "pets": "Không nuôi",
+          "parking": "Xe máy, xe đạp",
+          "ev": "Có chỗ sạc"
+        }
+      }
+    }
+  ],
+  "auditLogs": [
+    {
+      "action": "CREATE_BROKER",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Trần Mỹ Linh",
+      "detail": "Cấp tài khoản môi giới mới",
+      "hoursAgo": 2
+    },
+    {
+      "action": "UPDATE_PROPERTY_STATUS",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Nhà mới đường Nguyễn Đáng",
+      "detail": "AVAILABLE → RENTED",
+      "hoursAgo": 122
+    },
+    {
+      "action": "LOCK_USER",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Phạm Quốc Huy",
+      "detail": "Khóa do vi phạm quy định đăng tin",
+      "hoursAgo": 242
+    },
+    {
+      "action": "UPDATE_PROPERTY_STATUS",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Đất vườn Long Đức",
+      "detail": "PENDING → AVAILABLE",
+      "hoursAgo": 362
+    },
+    {
+      "action": "HIDE_PROPERTY",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Phòng trọ Hòa Thuận",
+      "detail": "Gỡ khỏi trang công khai",
+      "hoursAgo": 482
+    },
+    {
+      "action": "UNLOCK_USER",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Phạm Quốc Huy",
+      "detail": "Mở khóa sau khi xác minh",
+      "hoursAgo": 602
+    },
+    {
+      "action": "CREATE_BROKER",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Võ Hoàng Nam",
+      "detail": "Cấp tài khoản môi giới mới",
+      "hoursAgo": 722
+    },
+    {
+      "action": "UPDATE_PROPERTY_STATUS",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Nhà phố khu dân cư Phú Gia",
+      "detail": "AVAILABLE → SOLD",
+      "hoursAgo": 842
+    },
+    {
+      "action": "UPDATE_PROPERTY_STATUS",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Nhà trọ Điện Biên Phủ",
+      "detail": "PENDING → AVAILABLE",
+      "hoursAgo": 962
+    },
+    {
+      "action": "HIDE_PROPERTY",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Đất nền mặt tiền Quốc lộ 53",
+      "detail": "Gỡ theo yêu cầu môi giới",
+      "hoursAgo": 1082
+    },
+    {
+      "action": "LOCK_USER",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Lê Minh Khang",
+      "detail": "Khóa tạm thời theo yêu cầu",
+      "hoursAgo": 1202
+    },
+    {
+      "action": "UNLOCK_USER",
+      "actorEmail": "admin@congtinland.vn",
+      "targetLabel": "Lê Minh Khang",
+      "detail": "Mở khóa sau 24 giờ",
+      "hoursAgo": 1322
+    }
+  ]
+}

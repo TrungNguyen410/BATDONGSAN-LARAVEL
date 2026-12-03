@@ -1,0 +1,437 @@
+/* ============================================================
+   PROPERTY DETAIL — extended blocks
+   (imports design tokens from styles.css via :root)
+   ============================================================ */
+
+/* ── Amenity icon grid ──────────────────────────────────────── */
+.amenity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (min-width: 480px) {
+  .amenity-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .amenity-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--color-body);
+  font-weight: 500;
+}
+
+/* ── Costs table ─────────────────────────────────────────────── */
+.cost-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cost-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.cost-row:last-child {
+  border-bottom: none;
+}
+
+.cost-row-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-body);
+  font-size: 14px;
+}
+
+.cost-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ── Conditions key/value grid ───────────────────────────────── */
+.conditions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin-top: 4px;
+}
+
+@media (min-width: 640px) {
+  .conditions-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.conditions-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline);
+}
+
+.conditions-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.conditions-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ── Room list ───────────────────────────────────────────────── */
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.room-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  opacity: 0.6;
+}
+
+.room-list-item:last-child {
+  border-bottom: none;
+}
+
+.room-list-item--available {
+  opacity: 1;
+}
+
+.room-list-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.room-list-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.room-list-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.room-list-badge {
+  white-space: nowrap;
+}
+
+.room-list-select-btn {
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.room-list-select-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ── Booking form ────────────────────────────────────────────── */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  margin-top: 16px;
+}
+
+.booking-form-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0 0 4px;
+}
+
+.booking-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-form-field--half {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.booking-form-tro-row {
+  display: flex;
+  gap: 12px;
+}
+
+.booking-form-field--checkbox {
+  flex-direction: row;
+  align-items: center;
+}
+
+.booking-form-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-body);
+}
+
+.booking-form-required {
+  color: var(--color-error);
+}
+
+.booking-form-input {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  transition: border-color 0.15s;
+  width: 100%;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.booking-form-input:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  border-width: 2px;
+}
+
+.booking-form-input--error {
+  border-color: var(--color-error);
+}
+
+.booking-form-input--error:focus {
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 0.12);
+}
+
+.booking-form-select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.booking-form-textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.booking-form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-body);
+  cursor: pointer;
+}
+
+.booking-form-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.booking-form-error {
+  font-size: 12px;
+  color: var(--color-error);
+  margin: 0;
+}
+
+.booking-form-error--submit {
+  padding: 8px 12px;
+  background: rgb(220 38 38 / 0.07);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgb(220 38 38 / 0.2);
+}
+
+.booking-form-submit {
+  margin-top: 4px;
+}
+
+.booking-form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  margin-top: 16px;
+  text-align: center;
+}
+
+.booking-form-success-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Block heading spacing ───────────────────────────────────── */
+.detail-block-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Badge free ──────────────────────────────────────────────── */
+.badge-free {
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+/* ── Redesign states (redesign/ui-rebuild) ─────────────── */
+
+.detail-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-16) var(--space-4);
+  text-align: center;
+}
+
+.detail-state-title {
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.detail-state-text {
+  font-size: var(--text-body);
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.detail-state-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.detail-state-retry {
+  padding: var(--space-2) var(--space-6);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-state-retry:hover { background: var(--color-primary-hover); }
+
+.detail-state-browse {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 var(--space-16);
+}
+
+.detail-skeleton-gallery,
+.detail-skeleton-block {
+  border-radius: var(--radius-md);
+  background: var(--color-surface-strong);
+  animation: pcard-pulse 1.1s ease-in-out infinite alternate;
+}
+
+.detail-skeleton-gallery { aspect-ratio: 16 / 9; }
+.detail-skeleton-block { height: 180px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-skeleton-gallery,
+  .detail-skeleton-block { animation: none; }
+}
+
+.contact-avatar-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-strong);
+  color: var(--color-primary);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
