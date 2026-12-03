@@ -2924,6 +2924,7 @@ img { display: block; max-width: 100%; }
   font-size: var(--text-caption);
   color: var(--color-ink);
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3249,22 +3250,23 @@ img { display: block; max-width: 100%; }
   width: 100%;
 }
 
-/* Broker grid: 3-column at desktop, 2 at tablet, 1 at mobile */
+/* Broker grid: 3-column at desktop, 2 at tablet, 1 at mobile. minmax(0, 1fr) so a long one-line
+   listing title cannot widen its card past the column. */
 .broker-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
 @media (min-width: 768px) {
   .broker-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .broker-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
