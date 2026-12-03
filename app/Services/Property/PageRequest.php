@@ -2,6 +2,8 @@
 
 namespace App\Services\Property;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
 /**
  * Spring Data's Pageable resolution: 0-based `page`, `size` defaulting per endpoint and capped by
  * spring.data.web.pageable.max-page-size (50). Unparseable or out-of-range values fall back to defaults.
@@ -26,10 +28,30 @@ class PageRequest
         );
     }
 
+    /**
+     * Every row of a paged list, fetched MAX_PAGE_SIZE at a time. The dashboards need all rows:
+     * a single page left everything past the first 50 out of the lists, counts and exports.
+     *
+     * @param  callable(self): LengthAwarePaginator  $fetch
+     * @return list<mixed>
+     */
+    public static function all(callable $fetch): array
+    {
+        $rows = [];
+        $page = 0;
+        do {
+            $result = $fetch(new self($page, self::MAX_PAGE_SIZE));
+            array_push($rows, ...$result->items());
+            $page++;
+        } while ($page < $result->lastPage());
+
+        return $rows;
+    }
+
     /** Integer.parseInt: optional sign and digits only, within the 32-bit range. */
     private static function parseInt(mixed $value): ?int
     {
-        if (! is_string($value) || preg_match('/^[+-]?\d{1,10}$/', $value) !== 1) {
+        if (! is_string($value) || preg_match('/^[+-]?\d{1,10}$/D', $value) !== 1) {
             return null;
         }
         $number = (int) $value;

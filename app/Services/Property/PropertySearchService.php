@@ -5,6 +5,7 @@ namespace App\Services\Property;
 use App\Enums\PropertyStatus;
 use App\Exceptions\BusinessException;
 use App\Models\Property;
+use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -20,7 +21,7 @@ class PropertySearchService
 {
     public const DEFAULT_PAGE_SIZE = 20;
 
-    private const RESERVED_SEARCH_PARAMS = ['page', 'size', 'sort', 'q', 'categorySlug', 'status', 'minPrice', 'maxPrice'];
+    private const RESERVED_SEARCH_PARAMS = ['page', 'size', 'sort', 'q', 'categorySlug', 'status', 'minPrice', 'maxPrice', 'brokerEmail'];
 
     private const ATTRIBUTE_PREFIX = 'attr.';
 
@@ -28,7 +29,7 @@ class PropertySearchService
 
     private const ATTRIBUTE_MAX_SUFFIX = '.max';
 
-    private const ATTRIBUTE_KEY_PATTERN = '/^[A-Za-z0-9_.-]+$/';
+    private const ATTRIBUTE_KEY_PATTERN = '/^[A-Za-z0-9_.-]+$/D';
 
     private const NUMERIC_JSON_VALUE = '^-?[0-9]+(\\.[0-9]+)?$';
 
@@ -91,6 +92,7 @@ class PropertySearchService
             $equals,
             $minimums,
             $maximums,
+            $this->blankToNull($params['brokerEmail'][0] ?? null),
         );
     }
 
@@ -118,6 +120,12 @@ class PropertySearchService
         // Public search hides HIDDEN listings unconditionally; admin (includeHidden) must see them.
         if (! $includeHidden) {
             $query->where('properties.status', '<>', PropertyStatus::HIDDEN->value);
+        }
+        if ($criteria->brokerEmail !== null) {
+            // The "Xem tất cả" link of a broker card on /brokers (React sent it too, but Java refused it).
+            $query->whereIn('properties.broker_id', User::query()
+                ->select('id')
+                ->where('email', mb_strtolower($criteria->brokerEmail)));
         }
         if ($criteria->categorySlug !== null) {
             $query->whereRaw('c.slug COLLATE utf8mb4_bin = ?', [$criteria->categorySlug]);

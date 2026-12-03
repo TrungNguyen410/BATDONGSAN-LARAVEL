@@ -20,8 +20,8 @@ use DateTimeInterface;
 
 /**
  * State and derived numbers of admin/AdminDashboard.jsx and its sections. React asked for size=1000
- * on every list, which Spring caps at 50: users and brokers are the first 50 (no explicit order),
- * listings and viewings the newest 50. Every count and chart is computed from those pages only.
+ * on every list, which Spring capped at 50, so rows past the first 50 were missing from every list,
+ * count and chart; here every row is loaded.
  */
 class AdminWorkspace
 {
@@ -69,16 +69,20 @@ class AdminWorkspace
     /** loadAll(): the four lists load together; if one fails all stay empty and the error is shown. */
     public static function load(User $admin): self
     {
-        $page = new PageRequest(0, PageRequest::MAX_PAGE_SIZE);
         try {
             $profiles = app(ProfileService::class);
-            $users = $profiles->listUsers(null, null, $page)->items();
-            $brokers = $profiles->listBrokers(null, null, $page)->items();
+            $search = app(PropertySearchService::class);
+            $bookings = app(BookingService::class);
+            $users = PageRequest::all(fn (PageRequest $page) => $profiles->listUsers(null, null, $page));
+            $brokers = PageRequest::all(fn (PageRequest $page) => $profiles->listBrokers(null, null, $page));
             $properties = array_map(
                 fn ($property) => ListingView::from($property),
-                app(PropertySearchService::class)->adminList(['size' => ['1000']], 50)->items(),
+                PageRequest::all(fn (PageRequest $page) => $search->adminList(
+                    ['page' => [(string) $page->page], 'size' => [(string) $page->size]],
+                    $page->size,
+                )),
             );
-            $viewings = app(BookingService::class)->listAll(null, null, $page)->items();
+            $viewings = PageRequest::all(fn (PageRequest $page) => $bookings->listAll(null, null, $page));
         } catch (BusinessException $exception) {
             return new self($admin, [], [], [], [], $exception->getMessage() ?: 'Không tải được dashboard admin.');
         }

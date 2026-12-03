@@ -89,17 +89,6 @@ class PublicPagesTest extends PublicTestCase
             ->assertDontSee('Tin số 10');
     }
 
-    public function test_broker_filter_from_the_brokers_page_fails_like_the_java_backend(): void
-    {
-        $this->listing('Nhà bất kỳ');
-
-        $this->get(route('properties.search', ['broker' => 'broker@congtinland.vn', 'brokerName' => 'Nguyễn Văn A']))
-            ->assertOk()
-            ->assertSee('Tin đăng của Nguyễn Văn A')
-            ->assertSee('Tham số tìm kiếm không được hỗ trợ: brokerEmail')
-            ->assertSee('Chưa có tin phù hợp');
-    }
-
     public function test_property_page_shows_details_gallery_and_broker(): void
     {
         $property = $this->listing('Phòng trọ đầy đủ', category: 'tro', price: 1_500_000, attributes: [
