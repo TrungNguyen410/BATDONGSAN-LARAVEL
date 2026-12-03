@@ -2,6 +2,7 @@
 
 namespace App\Services\Booking;
 
+use App\Support\Format\ViDate;
 use Carbon\CarbonImmutable;
 
 /** Port of CreateViewingRequest (validated by the form requests before it reaches the service). */
@@ -32,8 +33,9 @@ class ViewingBookingData
             occupants: isset($input['occupants']) ? (int) $input['occupants'] : null,
             vehicles: isset($input['vehicles']) ? (int) $input['vehicles'] : null,
             pets: isset($input['pets']) ? filter_var($input['pets'], FILTER_VALIDATE_BOOLEAN) : null,
+            // A time without an offset is what a visitor in Vietnam typed; read it in that zone, not as UTC.
             requestedAt: isset($input['requested_at']) && $input['requested_at'] !== ''
-                ? CarbonImmutable::parse($input['requested_at'])->utc()
+                ? CarbonImmutable::parse($input['requested_at'], ViDate::ZONE)->utc()
                 : null,
         );
     }

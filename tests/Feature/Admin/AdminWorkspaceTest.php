@@ -13,6 +13,26 @@ use Database\Seeders\AccountSeeder;
 /** #/admin/* sections and the four audited admin actions. */
 class AdminWorkspaceTest extends AdminTestCase
 {
+    public function test_every_broker_listing_and_viewing_is_loaded_even_past_fifty(): void
+    {
+        for ($i = 1; $i <= 51; $i++) {
+            $this->makeBroker('Môi giới '.$i, 'moigioi'.$i, sprintf('09%08d', $i));
+        }
+        $listing = null;
+        for ($i = 1; $i <= 51; $i++) {
+            $listing = $this->listing('Tin số '.$i, attributes: ['ward' => 'phuong-tra-vinh']);
+            $this->viewing($listing, 'Khách số '.$i);
+        }
+
+        $this->get(route('admin.brokers', ['q' => 'moigioi51']))->assertOk()->assertSee('moigioi51@congtinland.vn');
+        $workspace = \App\ViewModels\AdminWorkspace::load($this->admin());
+        $this->assertCount(53, $workspace->users); // 51 + the seeded admin and broker
+        $this->assertCount(52, $workspace->brokers);
+        $this->assertCount(51, $workspace->properties);
+        $this->assertCount(51, $workspace->viewings);
+        $this->assertCount(51, array_unique(array_map(fn ($p) => $p->id, $workspace->properties)));
+    }
+
     public function test_every_section_renders(): void
     {
         $house = $this->listing('Nhà phố trung tâm', attributes: ['ward' => 'phuong-tra-vinh']);

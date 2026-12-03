@@ -21,7 +21,7 @@ class PropertyWriteService
 
     private const MAX_ATTRIBUTE_LIST_SIZE = 100;
 
-    private const ATTRIBUTE_KEY_PATTERN = '/^[A-Za-z0-9_.-]+$/';
+    private const ATTRIBUTE_KEY_PATTERN = '/^[A-Za-z0-9_.-]+$/D';
 
     private const NOT_FOUND = 'Không tìm thấy bất động sản';
 

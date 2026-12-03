@@ -11,6 +11,60 @@ use Illuminate\Support\Facades\Storage;
 /** #/broker/properties: the list, its tabs and search, and saveListing / changeStatus / removeListing. */
 class ListingManagementTest extends BrokerTestCase
 {
+    public function test_every_listing_is_shown_even_past_fifty(): void
+    {
+        for ($i = 1; $i <= 51; $i++) {
+            $this->listing('Tin số '.$i, attributes: ['ward' => 'phuong-tra-vinh']);
+        }
+        $newest = Property::where('title', 'Tin số 51')->sole();
+
+        $this->get(route('broker.properties', ['q' => 'Tin số 51']))->assertOk()->assertSee('Tin số 51');
+        $this->get(route('broker.properties', ['edit' => $newest->id]))->assertOk()->assertSee('value="Tin số 51"', false);
+        $this->assertStringContainsString('Tin số 51', $this->get(route('broker.properties.export'))->getContent());
+    }
+
+    public function test_a_failed_upload_after_saving_a_new_listing_continues_in_its_edit_form(): void
+    {
+        // PNG bytes declared as a JPEG: refused by the upload after the listing row is saved.
+        $real = UploadedFile::fake()->image('real.png', 10, 10);
+        $png = file_get_contents($real->getRealPath());
+        $notAnImage = UploadedFile::fake()->createWithContent('cover.jpg', $png);
+
+        $response = $this->from(route('broker.properties'))
+            ->post(route('broker.properties.store'), $this->listingForm(['coverFile' => $notAnImage]));
+
+        $saved = Property::sole();
+        $response->assertRedirect(route('broker.properties', ['edit' => $saved->id]))
+            ->assertSessionHas('notice', 'Đã đăng tin mới.')
+            ->assertSessionHas('error');
+        // Sending the form again updates that listing instead of posting a second one.
+        $this->get(route('broker.properties', ['edit' => $saved->id]))
+            ->assertSee(route('broker.properties.update', $saved->id), false);
+    }
+
+    public function test_replacing_the_cover_removes_the_previous_one(): void
+    {
+        $this->post(route('broker.properties.store'), $this->listingForm([
+            'coverFile' => UploadedFile::fake()->image('cover.jpg', 800, 600),
+            'galleryFiles' => [UploadedFile::fake()->image('a.png', 800, 600), UploadedFile::fake()->image('b.png', 800, 600)],
+        ]));
+        $property = Property::sole();
+        $firstCover = Media::where('property_id', $property->id)->where('is_thumbnail', true)->sole();
+
+        for ($i = 0; $i < 8; $i++) {
+            $this->put(route('broker.properties.update', $property->id), $this->listingForm([
+                'coverUrl' => $property->fresh()->attributes['image'],
+                'coverFile' => UploadedFile::fake()->image("cover{$i}.jpg", 800, 600),
+            ]))->assertSessionHas('notice', 'Đã cập nhật tin đăng.')->assertSessionMissing('error');
+        }
+
+        $covers = Media::where('property_id', $property->id)->where('is_thumbnail', true)->get();
+        $this->assertCount(1, $covers);
+        $this->assertSame($covers[0]->url, $property->fresh()->attributes['image']);
+        $this->assertSame(3, Media::where('property_id', $property->id)->count());
+        Storage::disk('public')->assertMissing(substr($firstCover->url, strlen('/media/')));
+    }
+
     public function test_tabs_split_the_listings_by_status_and_search_filters_them(): void
     {
         $this->listing('Nhà phố trung tâm');

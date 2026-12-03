@@ -83,6 +83,7 @@ class ListingController extends Controller
         ListingForm::validate($payload);
 
         $notice = null;
+        $saved = null;
         try {
             $saved = $editing
                 ? $this->properties->update($user->id, $propertyId, $payload)
@@ -101,7 +102,16 @@ class ListingController extends Controller
                 $this->properties->update($user->id, $saved->id, $payload);
             }
         } catch (BusinessException $exception) {
-            return $this->failed($request, $exception->getMessage() ?: 'Không lưu được tin đăng.', $notice);
+            $error = $exception->getMessage() ?: 'Không lưu được tin đăng.';
+            if (! $editing && $saved !== null) {
+                // The listing exists but an upload failed: going back to the create form would make
+                // the broker post it a second time, so continue in its edit form instead.
+                return redirect()->route('broker.properties', ['edit' => $saved->id])
+                    ->with('error', $error)
+                    ->with('notice', $notice);
+            }
+
+            return $this->failed($request, $error, $notice);
         }
 
         return redirect()->route('broker.properties')->with('notice', $notice);

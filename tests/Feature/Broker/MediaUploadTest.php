@@ -6,6 +6,7 @@ use App\Enums\MediaType;
 use App\Models\Media;
 use App\Models\Property;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 /** MediaService / LocalMediaStorage rules as the listing form reaches them, and GET /media/**. */
@@ -20,7 +21,7 @@ class MediaUploadTest extends BrokerTestCase
 
         $this->from(route('broker.properties'))
             ->post(route('broker.properties.store'), $this->listingForm(['coverFile' => $fake]))
-            ->assertRedirect(route('broker.properties'))
+            ->assertRedirect(route('broker.properties', ['edit' => Property::sole()->id]))
             // saveListing() is a chain: the listing exists, the upload failed, both messages show.
             ->assertSessionHas('notice', 'Đã đăng tin mới.')
             ->assertSessionHas('error', 'Nội dung tệp không khớp với loại đã khai báo');
@@ -55,6 +56,24 @@ class MediaUploadTest extends BrokerTestCase
         $this->get('/media/properties/abc/missing.png')->assertNotFound();
         $this->get('/media/properties/../.env')->assertNotFound();
         $this->get('/media/other/file.png')->assertNotFound();
+    }
+
+    public function test_uploads_are_served_under_the_configured_url_prefix(): void
+    {
+        config(['filesystems.media_url_prefix' => '/api/v1/media']);
+        // Routes are registered at boot; load them again as a deployment with this setting would.
+        Route::middleware('web')->group(base_path('routes/web.php'));
+        app('router')->getRoutes()->refreshNameLookups();
+
+        $this->post(route('broker.properties.store'), $this->listingForm([
+            'coverFile' => UploadedFile::fake()->image('cover.jpg', 800, 600),
+        ]));
+        $url = Property::sole()->attributes['image'];
+
+        $this->assertStringStartsWith('/api/v1/media/properties/', $url);
+        $this->get($url)->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        // Files saved earlier under /media keep working.
+        $this->get('/media'.substr($url, strlen('/api/v1/media')))->assertOk();
     }
 
     public function test_the_broker_root_redirects_to_the_dashboard(): void
