@@ -2,8 +2,10 @@
 
 namespace App\Support\Dashboard;
 
+use App\Support\Http\Input;
 use Collator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /**
  * components/dashboard/DataTable.jsx on the server: search, sort, 10 rows a page and CSV export of the
@@ -53,14 +55,14 @@ class DataTable
         }));
 
         if ($sortKey !== null) {
-            $collator = new Collator('vi');
+            $collator = class_exists(Collator::class) ? new Collator('vi') : null;
             // usort is stable since PHP 8, like Array.prototype.sort.
             usort($result, function (array $a, array $b) use ($sortKey, $collator) {
                 $left = $a[$sortKey] ?? null;
                 $right = $b[$sortKey] ?? null;
                 $compared = (is_int($left) || is_float($left)) && (is_int($right) || is_float($right))
                     ? $left <=> $right
-                    : (int) $collator->compare(self::text($left), self::text($right));
+                    : self::compareText(self::text($left), self::text($right), $collator);
 
                 return $this->sortDir === 'asc' ? $compared : -$compared;
             });
@@ -73,6 +75,19 @@ class DataTable
     }
 
     /**
+     * Vietnamese collation when ext-intl is loaded (it is not in every PHP build, such as XAMPP's
+     * default); otherwise a case- and accent-insensitive comparison, so sorting still works.
+     */
+    public static function compareText(string $left, string $right, ?Collator $collator): int
+    {
+        if ($collator !== null) {
+            return (int) $collator->compare($left, $right);
+        }
+
+        return strcmp(Str::lower(Str::ascii($left, 'vi')), Str::lower(Str::ascii($right, 'vi')));
+    }
+
+    /**
      * @param  list<array<string, mixed>>  $rows
      * @param  list<array{key: string, label: string, sortable?: bool}>  $columns
      * @param  list<string>  $searchKeys
@@ -80,14 +95,14 @@ class DataTable
     public static function fromRequest(Request $request, array $rows, array $columns, array $searchKeys, string $initialQuery = ''): self
     {
         $sortable = array_column(array_filter($columns, fn ($c) => ($c['sortable'] ?? true) !== false), 'key');
-        $sort = (string) $request->query('sort', '');
-        $page = (string) $request->query('page', '1');
+        $sort = Input::text($request->query('sort'));
+        $page = Input::text($request->query('page'), '1');
 
         return new self(
             $rows,
             $columns,
             $searchKeys,
-            (string) $request->query('q', $initialQuery),
+            Input::text($request->query('q'), $initialQuery),
             in_array($sort, $sortable, true) ? $sort : null,
             $request->query('dir') === 'desc' ? 'desc' : 'asc',
             ctype_digit($page) ? (int) $page : 1,

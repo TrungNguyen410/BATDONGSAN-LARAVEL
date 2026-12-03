@@ -61,6 +61,24 @@ class ViewingBookingTest extends PublicTestCase
         $this->assertSame(0, ViewingAppointment::count());
     }
 
+    public function test_occupants_and_vehicles_out_of_range_are_validation_errors(): void
+    {
+        config(['viewing.otp_required' => false]);
+
+        foreach (['3000000000', '-1'] as $value) {
+            $this->from($this->detailUrl())->post($this->requestUrl(), [
+                'visitor_name' => 'Khách',
+                'visitor_phone' => self::PHONE,
+                'occupants' => $value,
+                'vehicles' => $value,
+            ])->assertSessionHasErrors([
+                'occupants' => 'Nội dung yêu cầu không hợp lệ',
+                'vehicles' => 'Nội dung yêu cầu không hợp lệ',
+            ]);
+        }
+        $this->assertSame(0, ViewingAppointment::count());
+    }
+
     public function test_only_available_listings_can_be_booked(): void
     {
         $rented = $this->listing('Nhà đã thuê', status: PropertyStatus::RENTED);

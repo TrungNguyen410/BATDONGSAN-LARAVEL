@@ -13,6 +13,21 @@ use Database\Seeders\AccountSeeder;
 /** #/admin/* sections and the four audited admin actions. */
 class AdminWorkspaceTest extends AdminTestCase
 {
+    public function test_bracketed_parameters_are_ignored_instead_of_failing(): void
+    {
+        $arrays = ['q' => ['x'], 'status' => ['x'], 'sort' => ['x'], 'page' => ['x'], 'range' => ['x'],
+            'from' => ['x'], 'to' => ['x'], 'ward' => ['x'], 'category' => ['x']];
+        foreach (['admin.overview', 'admin.brokers', 'admin.properties', 'admin.viewings', 'admin.reports', 'admin.audit'] as $page) {
+            $this->get(route($page, $arrays))->assertOk();
+        }
+
+        $broker = User::findOrFail(AccountSeeder::BROKER_ID);
+        $this->from(route('admin.brokers'))
+            ->patch(route('admin.users.status', $broker->id), ['status' => ['LOCKED']])
+            ->assertSessionHasErrors(['general' => 'Nội dung yêu cầu không hợp lệ']);
+        $this->assertSame(UserStatus::ACTIVE, $broker->fresh()->status);
+    }
+
     public function test_every_section_renders(): void
     {
         $house = $this->listing('Nhà phố trung tâm', attributes: ['ward' => 'phuong-tra-vinh']);

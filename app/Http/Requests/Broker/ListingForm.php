@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Broker;
 
 use App\Models\Property;
+use App\Support\Http\Input;
 use App\ViewModels\ListingView;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -30,12 +31,12 @@ class ListingForm
 
         $attributes = [
             'transaction' => $transaction,
-            'ward' => (string) $request->input('ward', ''),
+            'ward' => Input::text($request->input('ward')),
             'length' => $length,
             'width' => $width,
-            'mapEmbedUrl' => self::extractGoogleMapsEmbedSrc((string) $request->input('mapEmbedInput', '')),
+            'mapEmbedUrl' => self::extractGoogleMapsEmbedSrc(Input::text($request->input('mapEmbedInput'))),
             'area' => $length !== null && $width !== null ? self::toFixed2($length * $width) : null,
-            'description' => (string) $request->input('description', ''),
+            'description' => Input::text($request->input('description')),
             'amenities' => self::amenities($request, $editing),
         ];
         if ($category !== 'dat') {
@@ -51,7 +52,7 @@ class ListingForm
                 $attributes['rooms'] = $rooms;
             }
         }
-        $coverUrl = trim((string) $request->input('coverUrl', ''));
+        $coverUrl = trim(Input::text($request->input('coverUrl')));
         if ($coverUrl !== '') {
             $attributes['image'] = $coverUrl;
         }
@@ -60,8 +61,8 @@ class ListingForm
 
         return [
             'categorySlug' => $category,
-            'title' => trim((string) $request->input('title', '')),
-            'address' => trim((string) $request->input('address', '')),
+            'title' => trim(Input::text($request->input('title'))),
+            'address' => trim(Input::text($request->input('address'))),
             // Number(form.price || 0); NaN became null in JSON.stringify.
             'price' => $price === null || $price === '' ? 0 : self::jsNumber($price),
             'attributes' => $attributes,
@@ -75,7 +76,8 @@ class ListingForm
             'categorySlug' => ['nullable', 'string', 'max:100'],
             'title' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:500'],
-            'price' => ['required', 'numeric', 'min:0'],
+            // properties.price is DECIMAL(19,2): a larger value made MySQL fail with a 500.
+            'price' => ['required', 'numeric', 'min:0', 'max:99999999999999999'],
         ], [
             'categorySlug.max' => 'categorySlug không được vượt quá 100 ký tự',
             'title.required' => 'Vui lòng nhập tiêu đề',
@@ -85,6 +87,7 @@ class ListingForm
             'price.required' => 'Vui lòng nhập giá',
             'price.numeric' => 'Vui lòng nhập giá',
             'price.min' => 'Giá không được nhỏ hơn 0',
+            'price.max' => 'Giá không được vượt quá 99.999.999.999.999.999',
         ])->validate();
     }
 
@@ -153,7 +156,7 @@ class ListingForm
         }
         $valid = [];
         foreach ($rooms as $room) {
-            $label = is_array($room) ? trim((string) ($room['label'] ?? '')) : '';
+            $label = is_array($room) ? trim(Input::text($room['label'] ?? '')) : '';
             if ($label === '') {
                 continue;
             }

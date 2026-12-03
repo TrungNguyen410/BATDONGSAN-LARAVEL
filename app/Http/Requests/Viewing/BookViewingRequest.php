@@ -20,8 +20,9 @@ class BookViewingRequest extends FormRequest
             'note' => ['nullable', 'string', 'max:1000'],
             'room_label' => ['nullable', 'string', 'max:100'],
             'expected_move_in' => ['nullable', 'string', 'max:50'],
-            'occupants' => ['nullable', 'integer'],
-            'vehicles' => ['nullable', 'integer'],
+            // The columns are 32-bit INT, as Java's Integer was: a larger value made MySQL fail with a 500.
+            'occupants' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
+            'vehicles' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'pets' => ['nullable', 'boolean'],
             'requested_at' => ['nullable', 'date'],
         ];
@@ -42,7 +43,11 @@ class BookViewingRequest extends FormRequest
             'expected_move_in.max' => 'Ngày dự kiến vào ở không được vượt quá 50 ký tự',
             'string' => $malformed,
             'occupants.integer' => $malformed,
+            'occupants.min' => $malformed,
+            'occupants.max' => $malformed,
             'vehicles.integer' => $malformed,
+            'vehicles.min' => $malformed,
+            'vehicles.max' => $malformed,
             'pets.boolean' => $malformed,
             'requested_at.date' => $malformed,
         ];

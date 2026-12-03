@@ -10,6 +10,7 @@ use App\Support\Dashboard\CsvExport;
 use App\Support\Dashboard\DataTable;
 use App\Support\Dashboard\DateRange;
 use App\Support\Format\ViDate;
+use App\Support\Http\Input;
 use App\Support\Locations;
 use App\ViewModels\AdminTables;
 use App\ViewModels\AdminWorkspace;
@@ -56,7 +57,7 @@ class WorkspaceController extends Controller
         $ward = self::option($request, 'ward', array_column(Locations::WARDS, 'code'));
         $category = self::option($request, 'category', array_merge([Locations::ALL], array_column(Locations::CATEGORIES, 'slug')));
         // React put any ?status= into the select (a notification linked to PENDING), so it is kept as given.
-        $status = (string) $request->query('status', 'all') ?: 'all';
+        $status = Input::text($request->query('status'), 'all') ?: 'all';
         $filtered = array_values(array_filter(
             $workspace->filterProperties(null, $ward, $category),
             fn ($listing) => $status === 'all' || $listing->rawStatus === $status,
@@ -148,7 +149,7 @@ class WorkspaceController extends Controller
     /** A select's value from the query, or 'all' when it is not one of the options. */
     private static function option(Request $request, string $name, array $allowed): string
     {
-        $value = (string) $request->query($name, 'all');
+        $value = Input::text($request->query($name), 'all');
 
         return in_array($value, $allowed, true) ? $value : 'all';
     }

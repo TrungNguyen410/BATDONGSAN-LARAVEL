@@ -16,7 +16,8 @@ class MediaFileController extends Controller
     public function __invoke(string $path, LocalMediaStorage $storage): Response
     {
         $disk = $storage->disk();
-        abort_if(str_contains($path, '..') || ! $disk->exists($path), 404);
+        // fileExists, not exists: exists() is also true for a folder, which response() cannot serve.
+        abort_if(str_contains($path, '..') || ! $disk->fileExists($path), 404);
 
         return $disk->response($path, null, [
             'Content-Type' => LocalMediaStorage::contentTypeForPath($path) ?? 'application/octet-stream',

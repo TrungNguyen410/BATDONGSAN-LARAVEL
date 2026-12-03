@@ -43,6 +43,15 @@ class DashboardSupportTest extends TestCase
         $this->assertSame(0, $empty->currentPage);
     }
 
+    public function test_text_comparison_works_without_the_intl_extension(): void
+    {
+        // Without ext-intl there is no Collator: accents are folded and case ignored instead of crashing.
+        $this->assertLessThan(0, DataTable::compareText('Bến Tre', 'Đà Nẵng', null));
+        $this->assertGreaterThan(0, DataTable::compareText('trà vinh', 'An Giang', null));
+        $this->assertSame(0, DataTable::compareText('Ánh', 'anh', null));
+        $this->assertLessThan(0, DataTable::compareText('Bến Tre', 'Đà Nẵng', new \Collator('vi')));
+    }
+
     public function test_csv_quotes_only_when_needed(): void
     {
         $this->assertSame('plain', CsvExport::cell('plain'));

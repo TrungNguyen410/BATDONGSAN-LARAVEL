@@ -3,6 +3,7 @@
 namespace App\Support\Dashboard;
 
 use App\Support\Format\ViDate;
+use App\Support\Http\Input;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
 use Illuminate\Http\Request;
@@ -31,12 +32,12 @@ class DateRange
 
     public static function fromRequest(Request $request, ?CarbonImmutable $now = null): self
     {
-        $preset = (string) $request->query('range', 'all');
+        $preset = Input::text($request->query('range'), 'all');
 
         return self::resolve(
             array_key_exists($preset, self::PRESETS) ? $preset : 'all',
-            (string) $request->query('from', ''),
-            (string) $request->query('to', ''),
+            Input::text($request->query('from')),
+            Input::text($request->query('to')),
             $now,
         );
     }

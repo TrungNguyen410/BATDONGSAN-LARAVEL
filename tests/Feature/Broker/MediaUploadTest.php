@@ -86,6 +86,14 @@ class MediaUploadTest extends BrokerTestCase
         $this->assertSame(0, Media::count());
     }
 
+    public function test_a_media_folder_is_not_found_rather_than_an_error(): void
+    {
+        Storage::disk('public')->put('properties/abc/photo.png', 'png-bytes');
+
+        $this->get('/media/properties/abc')->assertNotFound();
+        $this->get('/media/properties/abc/')->assertNotFound();
+    }
+
     public function test_the_broker_root_redirects_to_the_dashboard(): void
     {
         $this->get('/broker')->assertRedirect('/broker/dashboard');
