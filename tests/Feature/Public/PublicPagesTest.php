@@ -89,6 +89,30 @@ class PublicPagesTest extends PublicTestCase
             ->assertDontSee('Tin số 10');
     }
 
+    public function test_every_image_has_a_size_and_a_missing_cover_never_leaves_a_broken_frame(): void
+    {
+        $this->broker()->forceFill(['avatar_url' => 'https://example.test/avatar.jpg'])->save();
+        $withCover = $this->listing('Nhà có ảnh', attributes: ['ward' => 'phuong-tra-vinh', 'image' => 'https://example.test/cover.jpg']);
+        Media::create(['property_id' => $withCover->id, 'media_type' => MediaType::IMAGE, 'url' => 'https://example.test/2.jpg', 'is_thumbnail' => false]);
+        $this->listing('Nhà chưa có ảnh', attributes: ['ward' => 'phuong-tra-vinh']);
+
+        foreach ([route('home'), route('properties.show', $withCover->id), route('brokers.index'), route('properties.search')] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('/<img\b[^>]*>/i', $html, $images);
+            foreach ($images[0] as $img) {
+                $this->assertMatchesRegularExpression('/\swidth="\d+"/', $img, "{$url}: {$img}");
+                $this->assertMatchesRegularExpression('/\sheight="\d+"/', $img, "{$url}: {$img}");
+                $this->assertDoesNotMatchRegularExpression('/\ssrc=""/', $img, "{$url}: {$img}");
+            }
+        }
+        $this->get(route('brokers.index'))->assertSee('Chưa có ảnh');
+    }
+
+    public function test_navigation_labels_are_vietnamese(): void
+    {
+        $this->get(route('home'))->assertOk()->assertSee('Trang chủ')->assertDontSee('>Home<', false);
+    }
+
     public function test_property_page_shows_details_gallery_and_broker(): void
     {
         $property = $this->listing('Phòng trọ đầy đủ', category: 'tro', price: 1_500_000, attributes: [

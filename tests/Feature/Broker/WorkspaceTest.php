@@ -43,6 +43,23 @@ class WorkspaceTest extends BrokerTestCase
         $this->assertSame(0, \App\Models\Property::where('title', 'Nhà phố mới')->count());
     }
 
+    public function test_listings_without_a_cover_show_a_placeholder_and_statuses_are_vietnamese(): void
+    {
+        $listing = $this->listing('Nhà chưa có ảnh', attributes: ['ward' => 'phuong-tra-vinh']);
+        $this->viewing($listing, 'Khách chờ');
+        $this->viewing($listing, 'Khách đã hẹn', AppointmentStatus::CONFIRMED);
+
+        foreach ([route('broker.dashboard'), route('broker.properties')] as $url) {
+            $html = $this->get($url)->assertOk()->assertSee('Chưa có ảnh')->getContent();
+            $this->assertDoesNotMatchRegularExpression('/<img\b[^>]*\ssrc=""/i', $html, $url);
+        }
+        $this->get(route('broker.dashboard'))
+            ->assertSee('Chờ xác nhận')
+            ->assertSee('Đã xác nhận')
+            ->assertDontSee('>PENDING<', false)
+            ->assertDontSee('>CONFIRMED<', false);
+    }
+
     public function test_overview_shows_stats_charts_upcoming_viewings_and_recent_listings(): void
     {
         $house = $this->listing('Nhà phố trung tâm', attributes: ['ward' => 'phuong-tra-vinh']);

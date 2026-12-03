@@ -48,6 +48,13 @@ class AdminWorkspaceTest extends AdminTestCase
         $this->assertCount(51, array_unique(array_map(fn ($p) => $p->id, $workspace->properties)));
     }
 
+    public function test_the_create_broker_form_is_labelled_in_vietnamese(): void
+    {
+        $this->get(route('admin.brokers'))->assertOk()
+            ->assertSee('Tên đăng nhập')
+            ->assertDontSee('>Username<', false);
+    }
+
     public function test_every_section_renders(): void
     {
         $house = $this->listing('Nhà phố trung tâm', attributes: ['ward' => 'phuong-tra-vinh']);

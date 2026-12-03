@@ -40,7 +40,7 @@
         <div class="container">
             <div class="hero-inner">
                 <div class="hero-bg" aria-hidden="true">
-                    <img class="hero-bg-img" src="{{ $heroBackground }}" alt="" loading="eager">
+                    <img class="hero-bg-img" src="{{ $heroBackground }}" alt="" width="1600" height="900" loading="eager">
                     <div class="hero-bg-scrim"></div>
                 </div>
 

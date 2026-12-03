@@ -42,7 +42,7 @@
                                 {{-- Java's ViewingResponse has no listing title, so React always fell back to "Bất động sản". --}}
                                 <div class="dashboard-table-sub">Bất động sản · {{ $when ? ViDate::timeDayMonth($when) : 'Chưa có thời gian' }}</div>
                             </div>
-                            <x-dashboard.status-badge :tone="$viewing->status->value === 'PENDING' ? 'warning' : 'success'">{{ $viewing->status->value }}</x-dashboard.status-badge>
+                            <x-dashboard.status-badge :tone="$viewing->status->value === 'PENDING' ? 'warning' : 'success'">{{ $viewing->status->label() }}</x-dashboard.status-badge>
                         </div>
                     @endforeach
                 </div>
@@ -76,7 +76,7 @@
                                 <tr>
                                     <td>
                                         <div class="dashboard-property-cell">
-                                            <img class="dashboard-property-thumb" src="{{ $listing->image }}" alt="{{ $listing->title }}" width="48" height="36">
+                                            <x-listing-thumb class="dashboard-property-thumb" :src="$listing->image" :alt="$listing->title" width="48" height="36" />
                                             <div>
                                                 <div class="dashboard-table-name dashboard-table-name-clip">{{ $listing->title }}</div>
                                                 <div class="dashboard-table-sub">{{ $listing->address }}</div>

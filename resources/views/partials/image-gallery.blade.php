@@ -5,7 +5,7 @@
     @php($multiple = count($images) > 1)
     <div class="gallery" data-gallery data-gallery-images='@json($images)'>
         <div class="gallery-main">
-            <img alt="{{ $title }}" class="gallery-main-img" id="main-gallery-image" loading="eager" src="{{ $images[0] }}" data-gallery-main>
+            <img alt="{{ $title }}" class="gallery-main-img" id="main-gallery-image" loading="eager" src="{{ $images[0] }}" width="1200" height="900" data-gallery-main>
             @if ($multiple)
                 <button aria-label="Xem ảnh trước" class="gallery-nav gallery-nav-prev" type="button" data-gallery-prev>
                     <x-icon name="ChevronLeft" size="20" />
@@ -24,7 +24,7 @@
                 @foreach ($images as $image)
                     <button aria-label="Xem ảnh {{ $loop->iteration }}" class="gallery-thumb{{ $loop->first ? ' is-active' : '' }}"
                             type="button" data-gallery-thumb="{{ $loop->index }}">
-                        <img alt="Ảnh thu nhỏ {{ $loop->iteration }}" loading="lazy" src="{{ $image }}">
+                        <img alt="Ảnh thu nhỏ {{ $loop->iteration }}" loading="lazy" src="{{ $image }}" width="84" height="60">
                     </button>
                 @endforeach
             </div>
