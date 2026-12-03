@@ -18,8 +18,8 @@ Không cần Docker, Node hay Vite: CSS và JS đã nằm sẵn trong `public/`.
 ## Cài đặt
 
 ```bash
-git clone https://github.com/TrungNguyen410/congtinland-laravel.git
-cd congtinland-laravel
+git clone https://github.com/TrungNguyen410/BATDONGSAN-LARAVEL.git
+cd BATDONGSAN-LARAVEL
 composer install
 cp .env.example .env
 php artisan key:generate
