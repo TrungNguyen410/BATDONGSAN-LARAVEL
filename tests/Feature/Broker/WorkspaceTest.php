@@ -9,6 +9,40 @@ use Illuminate\Http\UploadedFile;
 /** #/broker/dashboard, #/broker/viewings and #/broker/settings. */
 class WorkspaceTest extends BrokerTestCase
 {
+    public function test_bracketed_parameters_are_ignored_instead_of_failing(): void
+    {
+        $listing = $this->listing('Nhà của tôi');
+        $viewing = $this->viewing($listing, 'Khách A');
+        $arrays = ['q' => ['x'], 'status' => ['x'], 'range' => ['x'], 'from' => ['x'], 'to' => ['x'], 'edit' => ['x']];
+
+        $this->get(route('broker.dashboard', $arrays))->assertOk();
+        $this->get(route('broker.properties', $arrays))->assertOk();
+        $this->get(route('broker.viewings', $arrays))->assertOk();
+
+        $this->from(route('broker.properties'))
+            ->patch(route('broker.properties.status', $listing->id), ['status' => ['SOLD']])
+            ->assertSessionHasErrors(['general' => 'Nội dung yêu cầu không hợp lệ']);
+        $this->from(route('broker.viewings'))
+            ->patch(route('broker.viewings.status', $viewing->id), ['status' => ['CONFIRMED']])
+            ->assertSessionHas('error', 'Nội dung yêu cầu không hợp lệ');
+        $this->assertSame(PropertyStatus::AVAILABLE, $listing->fresh()->status);
+
+        $this->from(route('broker.properties'))
+            ->post(route('broker.properties.store'), $this->listingForm([
+                'title' => ['x'], 'address' => ['x'], 'ward' => ['x'], 'description' => ['x'],
+                'mapEmbedInput' => ['x'], 'coverUrl' => ['x'], 'rooms' => [['label' => ['x']]],
+            ]))
+            ->assertRedirect(route('broker.properties'));
+    }
+
+    public function test_a_price_too_large_for_the_column_is_a_validation_error(): void
+    {
+        $this->from(route('broker.properties'))
+            ->post(route('broker.properties.store'), $this->listingForm(['price' => '1e20', 'coverUrl' => '/media/x.jpg']))
+            ->assertSessionHasErrors(['price' => 'Giá không được vượt quá 99.999.999.999.999.999']);
+        $this->assertSame(0, \App\Models\Property::where('title', 'Nhà phố mới')->count());
+    }
+
     public function test_overview_shows_stats_charts_upcoming_viewings_and_recent_listings(): void
     {
         $house = $this->listing('Nhà phố trung tâm', attributes: ['ward' => 'phuong-tra-vinh']);

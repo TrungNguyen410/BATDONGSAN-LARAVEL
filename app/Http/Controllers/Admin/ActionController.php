@@ -98,7 +98,7 @@ class ActionController extends Controller
             throw BusinessException::badRequest('Dữ liệu không hợp lệ');
         }
 
-        return UserStatus::tryFrom((string) $value)
+        return (is_string($value) ? UserStatus::tryFrom($value) : null)
             ?? throw BusinessException::badRequest('Nội dung yêu cầu không hợp lệ');
     }
 }
