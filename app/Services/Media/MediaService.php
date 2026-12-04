@@ -31,18 +31,41 @@ class MediaService
     ) {
     }
 
+    /**
+     * A new cover replaces the previous one: otherwise every cover change added an image, old covers
+     * stayed in the public gallery, and after a few changes the 7-image limit blocked all uploads.
+     */
     public function uploadImage(string $brokerId, string $propertyId, ?UploadedFile $file, bool $thumbnail): Media
     {
-        return DB::transaction(function () use ($brokerId, $propertyId, $file, $thumbnail) {
+        $replacedUrls = [];
+        $media = DB::transaction(function () use ($brokerId, $propertyId, $file, $thumbnail, &$replacedUrls) {
             $property = $this->requireOwnedPropertyForUpdate($brokerId, $propertyId);
-            $images = Media::where('property_id', $property->id)->where('media_type', MediaType::IMAGE)->count();
-            if ($images >= self::MAX_IMAGES_PER_PROPERTY) {
+            $images = Media::where('property_id', $property->id)->where('media_type', MediaType::IMAGE);
+            $previousCovers = $thumbnail ? (clone $images)->where('is_thumbnail', true)->get() : collect();
+            if ($images->count() - $previousCovers->count() >= self::MAX_IMAGES_PER_PROPERTY) {
                 throw BusinessException::unprocessable('Mỗi bất động sản chỉ được tối đa 7 ảnh');
             }
             $url = $this->storage->store($property->id, $file, MediaType::IMAGE);
+            $saved = $this->saveWithFileCleanup($property, MediaType::IMAGE, $url, $thumbnail);
 
-            return $this->saveWithFileCleanup($property, MediaType::IMAGE, $url, $thumbnail);
+            foreach ($previousCovers as $previous) {
+                $previous->delete();
+                $replacedUrls[] = $previous->url;
+            }
+
+            return $saved;
         });
+
+        // Files go only once the rows are gone for good; a leftover file is harmless, a missing one is not.
+        foreach ($replacedUrls as $url) {
+            try {
+                $this->storage->deleteIfLocal($url);
+            } catch (Throwable) {
+                // deleteIfLocal reports a failure as a BusinessException; the new cover is saved either way.
+            }
+        }
+
+        return $media;
     }
 
     public function uploadVideoFile(string $brokerId, string $propertyId, ?UploadedFile $file): Media

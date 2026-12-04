@@ -13,6 +13,48 @@ use Database\Seeders\AccountSeeder;
 /** #/admin/* sections and the four audited admin actions. */
 class AdminWorkspaceTest extends AdminTestCase
 {
+    public function test_bracketed_parameters_are_ignored_instead_of_failing(): void
+    {
+        $arrays = ['q' => ['x'], 'status' => ['x'], 'sort' => ['x'], 'page' => ['x'], 'range' => ['x'],
+            'from' => ['x'], 'to' => ['x'], 'ward' => ['x'], 'category' => ['x']];
+        foreach (['admin.overview', 'admin.brokers', 'admin.properties', 'admin.viewings', 'admin.reports', 'admin.audit'] as $page) {
+            $this->get(route($page, $arrays))->assertOk();
+        }
+
+        $broker = User::findOrFail(AccountSeeder::BROKER_ID);
+        $this->from(route('admin.brokers'))
+            ->patch(route('admin.users.status', $broker->id), ['status' => ['LOCKED']])
+            ->assertSessionHasErrors(['general' => 'Nội dung yêu cầu không hợp lệ']);
+        $this->assertSame(UserStatus::ACTIVE, $broker->fresh()->status);
+    }
+
+    public function test_every_broker_listing_and_viewing_is_loaded_even_past_fifty(): void
+    {
+        for ($i = 1; $i <= 51; $i++) {
+            $this->makeBroker('Môi giới '.$i, 'moigioi'.$i, sprintf('09%08d', $i));
+        }
+        $listing = null;
+        for ($i = 1; $i <= 51; $i++) {
+            $listing = $this->listing('Tin số '.$i, attributes: ['ward' => 'phuong-tra-vinh']);
+            $this->viewing($listing, 'Khách số '.$i);
+        }
+
+        $this->get(route('admin.brokers', ['q' => 'moigioi51']))->assertOk()->assertSee('moigioi51@congtinland.vn');
+        $workspace = \App\ViewModels\AdminWorkspace::load($this->admin());
+        $this->assertCount(53, $workspace->users); // 51 + the seeded admin and broker
+        $this->assertCount(52, $workspace->brokers);
+        $this->assertCount(51, $workspace->properties);
+        $this->assertCount(51, $workspace->viewings);
+        $this->assertCount(51, array_unique(array_map(fn ($p) => $p->id, $workspace->properties)));
+    }
+
+    public function test_the_create_broker_form_is_labelled_in_vietnamese(): void
+    {
+        $this->get(route('admin.brokers'))->assertOk()
+            ->assertSee('Tên đăng nhập')
+            ->assertDontSee('>Username<', false);
+    }
+
     public function test_every_section_renders(): void
     {
         $house = $this->listing('Nhà phố trung tâm', attributes: ['ward' => 'phuong-tra-vinh']);
@@ -162,5 +204,18 @@ class AdminWorkspaceTest extends AdminTestCase
             ->assertRedirect(route('broker.dashboard'))
             ->assertSessionHasErrors(['general' => 'Truy cập bị từ chối']);
         $this->assertSame(UserStatus::ACTIVE, $this->broker()->fresh()->status);
+    }
+
+    public function test_the_status_action_only_locks_or_unlocks(): void
+    {
+        $broker = User::findOrFail(AccountSeeder::BROKER_ID);
+        foreach ([$broker, $this->admin()] as $user) {
+            $this->from(route('admin.brokers'))
+                ->patch(route('admin.users.status', $user->id), ['status' => 'DELETED'])
+                ->assertRedirect(route('admin.brokers'))
+                ->assertSessionHasErrors(['general' => 'Nội dung yêu cầu không hợp lệ']);
+            $this->assertSame(UserStatus::ACTIVE, $user->fresh()->status);
+        }
+        $this->assertSame(0, AuditLog::count());
     }
 }

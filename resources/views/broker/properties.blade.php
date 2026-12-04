@@ -144,7 +144,7 @@
                 <input id="listing-cover" class="input" type="file" name="coverFile" accept="image/png,image/jpeg,image/webp,image/gif" data-file-preview="cover">
                 <p class="form-hint">Tỷ lệ 4:3 — tối thiểu 800×600px. Ảnh sẽ được cắt tự động khi hiển thị.</p>
                 <div class="dashboard-cover-preview" data-file-preview-box="cover" @if ($coverUrl === '') hidden @endif>
-                    <img src="{{ $coverUrl }}" alt="Ảnh đại diện tin đăng" width="800" height="600" data-file-preview-target="cover">
+                    <img @if ($coverUrl !== '') src="{{ $coverUrl }}" @endif alt="Ảnh đại diện tin đăng" width="800" height="600" data-file-preview-target="cover">
                 </div>
             </div>
             <div class="auth-field dashboard-listing-span3">
@@ -206,7 +206,7 @@
                     @php $hidden = $listing->rawStatus === 'HIDDEN'; @endphp
                     <div class="dashboard-listing-row">
                         <div class="dashboard-listing-thumb-wrap">
-                            <img class="dashboard-listing-thumb" src="{{ $listing->image }}" alt="{{ $listing->title }}" width="160" height="120">
+                            <x-listing-thumb class="dashboard-listing-thumb" :src="$listing->image" :alt="$listing->title" width="160" height="120" />
                             <div class="dashboard-listing-thumb-badge">
                                 <x-dashboard.status-badge :tone="BrokerWorkspace::statusTone($listing)">{{ $listing->statusLabel }}</x-dashboard.status-badge>
                             </div>

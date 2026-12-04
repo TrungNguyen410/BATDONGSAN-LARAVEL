@@ -16,8 +16,8 @@ use App\Support\Locations;
 use Carbon\CarbonImmutable;
 
 /**
- * State and derived numbers of BrokerDashboard.jsx. The page asked for /properties/mine?size=100,
- * which Spring caps at 50, so only the first 50 listings are counted, as in React.
+ * State and derived numbers of BrokerDashboard.jsx. React asked for /properties/mine?size=100, which
+ * Spring capped at 50, so listings past the first 50 vanished; here every listing is loaded.
  */
 class BrokerWorkspace
 {
@@ -59,8 +59,11 @@ class BrokerWorkspace
         $error = null;
         try {
             $profile = User::find($user->id) ?? throw BusinessException::notFound('Không tìm thấy người dùng');
-            $page = app(PropertyWriteService::class)->mine($user->id, new PageRequest(0, PageRequest::MAX_PAGE_SIZE));
-            $listings = array_map(fn ($property) => ListingView::from($property), $page->items());
+            $properties = app(PropertyWriteService::class);
+            $listings = array_map(
+                fn ($property) => ListingView::from($property),
+                PageRequest::all(fn (PageRequest $page) => $properties->mine($user->id, $page)),
+            );
         } catch (BusinessException $exception) {
             $profile = null;
             $listings = [];

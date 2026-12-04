@@ -22,4 +22,25 @@ class AttemptLimiter
             return true;
         }
     }
+
+    /** True once tryAcquire has been called $limit times in the current window. Does not count as a hit. */
+    public function isExhausted(string $key, int $limit): bool
+    {
+        try {
+            return RateLimiter::tooManyAttempts('rate-limit:'.$key, $limit);
+        } catch (Throwable $exception) {
+            Log::warning('Cache unavailable, failing open on rate limit check', ['key' => $key, 'exception' => $exception]);
+
+            return false;
+        }
+    }
+
+    public function clear(string $key): void
+    {
+        try {
+            RateLimiter::clear('rate-limit:'.$key);
+        } catch (Throwable $exception) {
+            Log::warning('Cache unavailable, could not clear rate limit', ['key' => $key, 'exception' => $exception]);
+        }
+    }
 }

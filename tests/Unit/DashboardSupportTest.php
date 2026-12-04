@@ -43,6 +43,15 @@ class DashboardSupportTest extends TestCase
         $this->assertSame(0, $empty->currentPage);
     }
 
+    public function test_text_comparison_works_without_the_intl_extension(): void
+    {
+        // Without ext-intl there is no Collator: accents are folded and case ignored instead of crashing.
+        $this->assertLessThan(0, DataTable::compareText('Bến Tre', 'Đà Nẵng', null));
+        $this->assertGreaterThan(0, DataTable::compareText('trà vinh', 'An Giang', null));
+        $this->assertSame(0, DataTable::compareText('Ánh', 'anh', null));
+        $this->assertLessThan(0, DataTable::compareText('Bến Tre', 'Đà Nẵng', new \Collator('vi')));
+    }
+
     public function test_csv_quotes_only_when_needed(): void
     {
         $this->assertSame('plain', CsvExport::cell('plain'));
@@ -50,6 +59,16 @@ class DashboardSupportTest extends TestCase
         $this->assertSame('"say ""hi"""', CsvExport::cell('say "hi"'));
         $this->assertSame("\"two\nlines\"", CsvExport::cell("two\nlines"));
         $this->assertSame('', CsvExport::cell(null));
+        $this->assertSame("\"cr\ronly\"", CsvExport::cell("cr\ronly"));
+        // Text that a spreadsheet would run as a formula is kept as text; numbers stay numbers.
+        $this->assertSame("'=1+1", CsvExport::cell('=1+1'));
+        $this->assertSame("\"'=HYPERLINK(\"\"http://evil\"\",\"\"Xem\"\")\"", CsvExport::cell('=HYPERLINK("http://evil","Xem")'));
+        $this->assertSame("'+84 912", CsvExport::cell('+84 912'));
+        $this->assertSame("'-x", CsvExport::cell('-x'));
+        $this->assertSame("'@SUM(A1)", CsvExport::cell('@SUM(A1)'));
+        $this->assertSame("'\tcmd", CsvExport::cell("\tcmd"));
+        $this->assertSame('-5', CsvExport::cell(-5));
+        $this->assertSame('-1.5', CsvExport::cell(-1.5));
 
         $body = CsvExport::download('x.csv', ['A', 'B'], [[1, 'x,y']])->getContent();
         $this->assertSame("\u{FEFF}A,B\r\n1,\"x,y\"", $body);

@@ -152,7 +152,8 @@ class BookingService
                     ->whereRaw('LOWER(visitor_name) COLLATE utf8mb4_bin LIKE ?', [$like])
                     ->orWhereRaw('LOWER(visitor_phone) COLLATE utf8mb4_bin LIKE ?', [$like]));
             })
-            ->orderByDesc('created_at');
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
         $total = (clone $builder)->count();
         $items = $builder->offset($page->page * $page->size)->limit($page->size)->get();
 

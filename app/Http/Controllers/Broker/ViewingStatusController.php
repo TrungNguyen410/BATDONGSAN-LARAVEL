@@ -31,7 +31,7 @@ class ViewingStatusController extends Controller
             throw BusinessException::badRequest('Dữ liệu không hợp lệ');
         }
 
-        return AppointmentStatus::tryFrom((string) $value)
+        return (is_string($value) ? AppointmentStatus::tryFrom($value) : null)
             ?? throw BusinessException::badRequest('Nội dung yêu cầu không hợp lệ');
     }
 }

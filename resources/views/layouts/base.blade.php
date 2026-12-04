@@ -27,16 +27,7 @@
     <link rel="stylesheet" href="{{ asset('css/card.css') }}">
     <link rel="stylesheet" href="{{ asset('css/blade.css') }}">
     @stack('styles')
-    <script>
-        // Port of hooks/useTheme.js: apply the saved theme before first paint.
-        (function () {
-            var stored = localStorage.getItem('travinh-theme');
-            var theme = stored === 'light' || stored === 'dark'
-                ? stored
-                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
+    <script src="{{ asset('js/theme.js') }}"></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
 <body>

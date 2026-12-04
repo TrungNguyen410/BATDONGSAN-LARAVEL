@@ -90,15 +90,21 @@ class ActionController extends Controller
         return back()->with('notice', 'Đã cập nhật lịch hẹn.');
     }
 
-    /** UpdateUserStatusRequest: missing => validation error, unknown => unreadable body. */
+    /**
+     * UpdateUserStatusRequest: missing => validation error, unknown => unreadable body. This screen only locks
+     * and unlocks, so DELETED is refused too: it ends an account for good and would be audited as an unlock.
+     */
     private static function userStatusFrom(Request $request): UserStatus
     {
         $value = $request->input('status');
         if ($value === null || $value === '') {
             throw BusinessException::badRequest('Dữ liệu không hợp lệ');
         }
+        $status = is_string($value) ? UserStatus::tryFrom($value) : null;
+        if ($status !== UserStatus::ACTIVE && $status !== UserStatus::LOCKED) {
+            throw BusinessException::badRequest('Nội dung yêu cầu không hợp lệ');
+        }
 
-        return UserStatus::tryFrom((string) $value)
-            ?? throw BusinessException::badRequest('Nội dung yêu cầu không hợp lệ');
+        return $status;
     }
 }

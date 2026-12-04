@@ -89,15 +89,28 @@ class PublicPagesTest extends PublicTestCase
             ->assertDontSee('Tin số 10');
     }
 
-    public function test_broker_filter_from_the_brokers_page_fails_like_the_java_backend(): void
+    public function test_every_image_has_a_size_and_a_missing_cover_never_leaves_a_broken_frame(): void
     {
-        $this->listing('Nhà bất kỳ');
+        $this->broker()->forceFill(['avatar_url' => 'https://example.test/avatar.jpg'])->save();
+        $withCover = $this->listing('Nhà có ảnh', attributes: ['ward' => 'phuong-tra-vinh', 'image' => 'https://example.test/cover.jpg']);
+        Media::create(['property_id' => $withCover->id, 'media_type' => MediaType::IMAGE, 'url' => 'https://example.test/2.jpg', 'is_thumbnail' => false]);
+        $this->listing('Nhà chưa có ảnh', attributes: ['ward' => 'phuong-tra-vinh']);
 
-        $this->get(route('properties.search', ['broker' => 'broker@congtinland.vn', 'brokerName' => 'Nguyễn Văn A']))
-            ->assertOk()
-            ->assertSee('Tin đăng của Nguyễn Văn A')
-            ->assertSee('Tham số tìm kiếm không được hỗ trợ: brokerEmail')
-            ->assertSee('Chưa có tin phù hợp');
+        foreach ([route('home'), route('properties.show', $withCover->id), route('brokers.index'), route('properties.search')] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('/<img\b[^>]*>/i', $html, $images);
+            foreach ($images[0] as $img) {
+                $this->assertMatchesRegularExpression('/\swidth="\d+"/', $img, "{$url}: {$img}");
+                $this->assertMatchesRegularExpression('/\sheight="\d+"/', $img, "{$url}: {$img}");
+                $this->assertDoesNotMatchRegularExpression('/\ssrc=""/', $img, "{$url}: {$img}");
+            }
+        }
+        $this->get(route('brokers.index'))->assertSee('Chưa có ảnh');
+    }
+
+    public function test_navigation_labels_are_vietnamese(): void
+    {
+        $this->get(route('home'))->assertOk()->assertSee('Trang chủ')->assertDontSee('>Home<', false);
     }
 
     public function test_property_page_shows_details_gallery_and_broker(): void
@@ -203,5 +216,31 @@ class PublicPagesTest extends PublicTestCase
         $this->getJson('/api/v1/brokers/33333333-3333-3333-3333-333333333333')->assertNotFound()
             ->assertJsonPath('message', 'Không tìm thấy môi giới');
         $this->getJson('/api/v1/khong-co')->assertNotFound()->assertJsonPath('message', 'Không tìm thấy tài nguyên');
+    }
+
+    public function test_pages_send_the_security_headers(): void
+    {
+        $response = $this->get(route('home'))
+            ->assertOk()
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+        $csp = (string) $response->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("frame-ancestors 'none'", $csp);
+        $this->assertStringContainsString("script-src 'self'", $csp);
+        $this->assertStringContainsString("object-src 'none'", $csp);
+        $this->assertStringNotContainsString('unsafe-inline', $csp);
+        // Every script is a file: an inline <script> would be blocked by that policy.
+        $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\bsrc=)[^>]*>/i', $response->getContent());
+    }
+
+    public function test_the_json_api_is_not_readable_from_other_origins(): void
+    {
+        $response = $this->getJson('/api/v1/categories', ['Origin' => 'https://evil.example']);
+
+        $response->assertOk();
+        $this->assertNotSame('*', $response->headers->get('Access-Control-Allow-Origin'));
+        $this->assertNotSame('https://evil.example', $response->headers->get('Access-Control-Allow-Origin'));
     }
 }

@@ -61,6 +61,24 @@ class ViewingBookingTest extends PublicTestCase
         $this->assertSame(0, ViewingAppointment::count());
     }
 
+    public function test_occupants_and_vehicles_out_of_range_are_validation_errors(): void
+    {
+        config(['viewing.otp_required' => false]);
+
+        foreach (['3000000000', '-1'] as $value) {
+            $this->from($this->detailUrl())->post($this->requestUrl(), [
+                'visitor_name' => 'Khách',
+                'visitor_phone' => self::PHONE,
+                'occupants' => $value,
+                'vehicles' => $value,
+            ])->assertSessionHasErrors([
+                'occupants' => 'Nội dung yêu cầu không hợp lệ',
+                'vehicles' => 'Nội dung yêu cầu không hợp lệ',
+            ]);
+        }
+        $this->assertSame(0, ViewingAppointment::count());
+    }
+
     public function test_only_available_listings_can_be_booked(): void
     {
         $rented = $this->listing('Nhà đã thuê', status: PropertyStatus::RENTED);
@@ -153,6 +171,25 @@ class ViewingBookingTest extends PublicTestCase
             $code,
         );
         $this->assertSame($other->id, $booking->property_id);
+    }
+
+    public function test_a_requested_time_without_an_offset_is_vietnam_time(): void
+    {
+        config(['viewing.otp_required' => false]);
+        $post = fn (string $requestedAt) => $this->from($this->detailUrl())->post($this->requestUrl(), [
+            'visitor_name' => 'Khách',
+            'visitor_phone' => self::PHONE,
+            'requested_at' => $requestedAt,
+        ])->assertSessionHasNoErrors();
+
+        $post('2030-01-02 10:00');
+        $post('2030-01-02T10:00:00Z');
+
+        $this->assertSame(
+            ['2030-01-02 03:00:00', '2030-01-02 10:00:00'],
+            ViewingAppointment::orderBy('requested_at')->get()
+                ->map(fn ($a) => $a->requested_at->utc()->format('Y-m-d H:i:s'))->all(),
+        );
     }
 
     public function test_schedule_rules_of_the_java_service(): void

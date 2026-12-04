@@ -59,10 +59,35 @@ class PropertySearchTest extends PublicTestCase
 
     public function test_unknown_parameters_are_rejected_with_400(): void
     {
-        $this->getJson('/api/v1/properties?brokerEmail=broker%40congtinland.vn')
+        $this->getJson('/api/v1/properties?brokerPhone=0901234567')
             ->assertStatus(400)
-            ->assertJsonPath('message', 'Tham số tìm kiếm không được hỗ trợ: brokerEmail')
+            ->assertJsonPath('message', 'Tham số tìm kiếm không được hỗ trợ: brokerPhone')
             ->assertJsonPath('status', 400);
+    }
+
+    public function test_listings_can_be_filtered_by_broker_email(): void
+    {
+        $other = $this->makeBroker('Trần Thị B', 'other@congtinland.vn', '0987654321');
+        $this->listing('Tin của A');
+        $this->listing('Tin của B', broker: $other);
+
+        $this->assertSame(['Tin của B'], $this->apiTitles('brokerEmail=OTHER%40congtinland.vn'));
+        $this->assertSame([], $this->apiTitles('brokerEmail=nobody%40congtinland.vn'));
+
+        // The "Xem tất cả" link on /brokers.
+        $this->get(route('properties.search', ['broker' => 'other@congtinland.vn', 'brokerName' => 'Trần Thị B']))
+            ->assertOk()
+            ->assertSee('Tin đăng của Trần Thị B')
+            ->assertSee('Tin của B')
+            ->assertDontSee('Tin của A')
+            ->assertDontSee('Tham số tìm kiếm không được hỗ trợ');
+    }
+
+    public function test_attribute_keys_with_a_trailing_newline_are_rejected(): void
+    {
+        $this->getJson('/api/v1/properties?attr.ward%0A=x')
+            ->assertStatus(400)
+            ->assertJsonPath('message', 'Khoá lọc thuộc tính không hợp lệ');
     }
 
     public function test_invalid_values_are_rejected_with_the_java_messages(): void
@@ -136,5 +161,20 @@ class PropertySearchTest extends PublicTestCase
             ->assertJsonPath('content.0.broker.phone', '0901 234 567')
             ->assertJsonPath('content.0.attributes.ward', 'phuong-tra-vinh')
             ->assertJsonPath('content.0.status', 'AVAILABLE');
+    }
+
+    public function test_huge_exponents_are_rejected_instead_of_exhausting_memory(): void
+    {
+        foreach (['1e999999999', '1e99999999999999999999', '1e-999999999'] as $value) {
+            $this->getJson('/api/v1/properties?minPrice='.$value)
+                ->assertStatus(400)
+                ->assertJsonPath('message', 'Giá trị số không hợp lệ cho minPrice');
+            $this->getJson('/api/v1/properties?attr.area.max='.$value)
+                ->assertStatus(400)
+                ->assertJsonPath('message', 'Giá trị số không hợp lệ cho attr.area.max');
+        }
+        // An equality value that cannot be a real number is compared as text.
+        $this->getJson('/api/v1/properties?attr.bedrooms=1e999999999')->assertOk();
+        $this->get('/search?minPrice=1e999999999')->assertOk();
     }
 }

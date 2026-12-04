@@ -10,6 +10,7 @@ use App\Models\Property;
 use App\Models\User;
 use App\Services\Media\MediaService;
 use App\Services\Property\PropertyWriteService;
+use App\Support\Http\Input;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -74,7 +75,7 @@ class ListingController extends Controller
         if (! self::profileReady($user)) {
             return $this->failed($request, 'Bạn cần cập nhật họ tên và số điện thoại môi giới trước khi đăng tin.');
         }
-        if (! $editing && $cover === null && trim((string) $request->input('coverUrl')) === '') {
+        if (! $editing && $cover === null && trim(Input::text($request->input('coverUrl'))) === '') {
             return $this->failed($request, 'Vui lòng chọn ảnh đại diện cho tin đăng.');
         }
 
@@ -83,13 +84,14 @@ class ListingController extends Controller
         ListingForm::validate($payload);
 
         $notice = null;
+        $saved = null;
         try {
             $saved = $editing
                 ? $this->properties->update($user->id, $propertyId, $payload)
                 : $this->properties->create($user->id, $payload);
             $notice = $editing ? 'Đã cập nhật tin đăng.' : 'Đã đăng tin mới.';
 
-            $coverUrl = trim((string) $request->input('coverUrl'));
+            $coverUrl = trim(Input::text($request->input('coverUrl')));
             if ($cover !== null) {
                 $coverUrl = $this->media->uploadImage($user->id, $saved->id, $cover, true)->url;
             }
@@ -101,7 +103,16 @@ class ListingController extends Controller
                 $this->properties->update($user->id, $saved->id, $payload);
             }
         } catch (BusinessException $exception) {
-            return $this->failed($request, $exception->getMessage() ?: 'Không lưu được tin đăng.', $notice);
+            $error = $exception->getMessage() ?: 'Không lưu được tin đăng.';
+            if (! $editing && $saved !== null) {
+                // The listing exists but an upload failed: going back to the create form would make
+                // the broker post it a second time, so continue in its edit form instead.
+                return redirect()->route('broker.properties', ['edit' => $saved->id])
+                    ->with('error', $error)
+                    ->with('notice', $notice);
+            }
+
+            return $this->failed($request, $error, $notice);
         }
 
         return redirect()->route('broker.properties')->with('notice', $notice);
@@ -129,7 +140,7 @@ class ListingController extends Controller
             throw BusinessException::badRequest('Dữ liệu không hợp lệ');
         }
 
-        return PropertyStatus::tryFrom((string) $value)
+        return (is_string($value) ? PropertyStatus::tryFrom($value) : null)
             ?? throw BusinessException::badRequest('Nội dung yêu cầu không hợp lệ');
     }
 

@@ -63,6 +63,24 @@ class AuthorizationTest extends AuthTestCase
         $this->get(route('broker.dashboard'))->assertRedirect(route('login'));
     }
 
+    public function test_an_ended_session_is_sent_to_login_on_the_account_pages(): void
+    {
+        $this->loginAsBroker();
+        $this->broker()->forceFill(['status' => UserStatus::LOCKED])->save();
+
+        $this->get(route('account.password'))->assertRedirect(route('login'));
+        $this->assertGuest();
+
+        $this->loginAsAdmin();
+        $this->travel(25)->hours();
+        $this->patch(route('account.password.update'), [
+            'current_password' => self::PASSWORD,
+            'new_password' => 'new-password-123',
+            'new_password_confirmation' => 'new-password-123',
+        ])->assertRedirect(route('login'));
+        $this->assertGuest();
+    }
+
     public function test_property_policy_hides_other_brokers_listings_as_not_found(): void
     {
         $this->seed(FlywayPropertySeeder::class);

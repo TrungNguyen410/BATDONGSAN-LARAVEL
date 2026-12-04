@@ -259,7 +259,10 @@ class ListingView
         return is_array($value) && ! array_is_list($value) ? $value : null;
     }
 
-    /** Port of utils/googleMapsEmbed.js: only google.com or *.google.com hosts. */
+    /**
+     * Port of utils/googleMapsEmbed.js: only https URLs on google.com or *.google.com hosts.
+     * React refused javascript: URLs on its own; Blade writes the value straight into <iframe src>.
+     */
     public static function googleMapsEmbedUrl(mixed $url): ?string
     {
         if (! is_string($url) || $url === '') {
@@ -268,7 +271,7 @@ class ListingView
         $parts = parse_url($url);
         $host = is_array($parts) ? strtolower($parts['host'] ?? '') : '';
         $scheme = is_array($parts) ? strtolower($parts['scheme'] ?? '') : '';
-        if ($scheme === '' || $host === '') {
+        if ($scheme !== 'https' || $host === '') {
             return null;
         }
 

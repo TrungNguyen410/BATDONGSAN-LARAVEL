@@ -16,6 +16,7 @@ use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\PropertyController;
 use App\Http\Controllers\Public\PropertySearchController;
 use App\Http\Controllers\Public\ViewingController;
+use App\Services\Media\LocalMediaStorage;
 use Illuminate\Support\Facades\Route;
 
 // --- Public pages (React: #/, #/search, #/property/:id, #/brokers) ---
@@ -60,7 +61,13 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- Uploaded files (Java: GET /media/** served from the storage folder) ---
-Route::get('/media/{path}', MediaFileController::class)->where('path', '(properties|users)/.+')->name('media.show');
+// Served where LocalMediaStorage builds their URLs (MEDIA_PUBLIC_URL_PREFIX), and always under /media,
+// where files saved before a prefix change still point.
+$mediaPrefix = app(LocalMediaStorage::class)->publicUrlPrefix();
+Route::get($mediaPrefix.'/{path}', MediaFileController::class)->where('path', '(properties|users)/.+')->name('media.show');
+if ($mediaPrefix !== '/media') {
+    Route::get('/media/{path}', MediaFileController::class)->where('path', '(properties|users)/.+')->name('media.legacy');
+}
 
 // --- Broker workspace (React: #/broker/dashboard, /properties, /viewings, /settings) ---
 Route::middleware('role:BROKER')->prefix('broker')->name('broker.')->group(function () {

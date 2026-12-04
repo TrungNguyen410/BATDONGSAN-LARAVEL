@@ -40,7 +40,7 @@
                         <article class="broker-profile-card">
                             <div class="broker-profile-header">
                                 @if ($broker->avatarUrl !== '')
-                                    <img class="broker-avatar-img" src="{{ $broker->avatarUrl }}" alt="{{ $broker->name }}">
+                                    <img class="broker-avatar-img" src="{{ $broker->avatarUrl }}" alt="{{ $broker->name }}" width="72" height="72">
                                 @else
                                     <div class="broker-avatar-circle">{{ mb_substr($broker->name, 0, 1) }}</div>
                                 @endif
@@ -73,7 +73,7 @@
                             <div class="broker-listings-stack">
                                 @foreach (array_slice($broker->listings, 0, 3) as $listing)
                                     <a href="{{ route('properties.show', $listing->id) }}" class="broker-listing-link">
-                                        <img src="{{ $listing->image }}" alt="{{ $listing->title }}">
+                                        <x-listing-thumb class="broker-listing-thumb" :src="$listing->image" :alt="$listing->title" width="48" height="36" />
                                         <span class="broker-listing-title">{{ $listing->title }}</span>
                                         <x-icon name="ChevronRight" size="16" class="icon-muted" />
                                     </a>

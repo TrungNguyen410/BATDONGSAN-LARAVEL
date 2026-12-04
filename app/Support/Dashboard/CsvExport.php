@@ -4,7 +4,10 @@ namespace App\Support\Dashboard;
 
 use Symfony\Component\HttpFoundation\Response;
 
-/** Port of utils/exportCsv.js: CRLF lines, quoting only when a cell has ", comma or newline, and a BOM for Excel. */
+/**
+ * Port of utils/exportCsv.js: CRLF lines, quoting only when a cell has ", comma or a line break, and a BOM for Excel.
+ * Text starting with = + - @ tab or CR gets a leading ' so spreadsheets show it instead of running it as a formula.
+ */
 class CsvExport
 {
     /**
@@ -32,6 +35,10 @@ class CsvExport
             default => (string) $value,
         };
 
-        return preg_match('/[",\n]/', $text) === 1 ? '"'.str_replace('"', '""', $text).'"' : $text;
+        if (is_string($value) && preg_match('/^[=+\-@\t\r]/', $text) === 1) {
+            $text = "'".$text;
+        }
+
+        return preg_match('/[",\r\n]/', $text) === 1 ? '"'.str_replace('"', '""', $text).'"' : $text;
     }
 }

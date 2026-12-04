@@ -19,6 +19,8 @@
   --color-body:             #33403a;
   --color-muted:            #6b7671;
   --color-on-primary:       #ffffff;
+  /* Text on surfaces that stay dark in both themes: photos, the sidebar, brand buttons. */
+  --color-on-dark:          #ffffff;
 
   /* Lines */
   --color-hairline:         #e8eae4;
@@ -61,6 +63,9 @@
   --shadow-card:
     rgb(0 0 0 / 0.04) 0 1px 2px 0,
     rgb(0 0 0 / 0.06) 0 4px 12px -2px;
+
+  /* Layout */
+  --sidebar-width: 250px;
 
   /* Listing images: one ratio everywhere. We do not control the photos,
      so we control the frame. */

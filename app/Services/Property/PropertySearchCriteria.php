@@ -21,6 +21,7 @@ class PropertySearchCriteria
         public readonly array $attributeEquals,
         public readonly array $attributeMinimums,
         public readonly array $attributeMaximums,
+        public readonly ?string $brokerEmail = null,
     ) {
     }
 }

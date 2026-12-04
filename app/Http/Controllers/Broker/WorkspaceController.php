@@ -8,6 +8,7 @@ use App\Support\Dashboard\CsvExport;
 use App\Support\Dashboard\DateRange;
 use App\Support\Format\ViDate;
 use App\Support\Format\ViNumber;
+use App\Support\Http\Input;
 use App\ViewModels\BrokerWorkspace;
 use App\ViewModels\ListingView;
 use Illuminate\Http\Request;
@@ -31,9 +32,9 @@ class WorkspaceController extends Controller
     public function properties(Request $request): View
     {
         $workspace = BrokerWorkspace::load($request->user(), withViewings: false);
-        $query = (string) $request->query('q', '');
-        $tab = array_key_exists((string) $request->query('status'), BrokerWorkspace::STATUS_TABS)
-            ? (string) $request->query('status') : 'AVAILABLE';
+        $query = Input::text($request->query('q'));
+        $tab = array_key_exists(Input::text($request->query('status')), BrokerWorkspace::STATUS_TABS)
+            ? Input::text($request->query('status')) : 'AVAILABLE';
         $matching = $workspace->matching($query);
         $editing = null;
         foreach ($workspace->listings as $listing) {

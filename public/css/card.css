@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: center;
   background: rgb(0 0 0 / 0.55);
-  color: #ffffff;
+  color: var(--color-on-dark);
   font-size: var(--text-sm);
   font-weight: 600;
 }
