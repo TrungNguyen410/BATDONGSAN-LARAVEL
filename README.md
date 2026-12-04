@@ -13,9 +13,33 @@ Blade**. Chỉ đổi ngôn ngữ: mọi quy tắc nghiệp vụ của bản Jav
 | Mail / SMS | Driver `log` khi dev; SMS thật qua eSMS (`SMS_DRIVER=esms`) |
 | Tệp tải lên | Disk `public` (`storage/app/public`), phục vụ qua `/media/...` |
 
-Không cần Docker, Node hay Vite: CSS và JS đã nằm sẵn trong `public/`.
+Không cần Node hay Vite: CSS và JS đã nằm sẵn trong `public/`.
 
-## Cài đặt
+## Chạy bằng Docker
+
+Chỉ cần Docker Desktop, không cần cài PHP, Composer hay MySQL:
+
+```bash
+docker compose up -d --build
+```
+
+| Dịch vụ | Địa chỉ |
+|---|---|
+| Ứng dụng | http://localhost:8000 |
+| phpMyAdmin | http://localhost:8081 (`congtinland` / `congtinland_dev_password`) |
+| MariaDB 10.4 từ máy | `127.0.0.1:3307` |
+
+Lần chạy đầu, container tự tạo `APP_KEY` (lưu trong volume), chạy migration và nạp dữ liệu mẫu khi CSDL còn
+trống. Khởi động lại không nạp trùng dữ liệu. Ảnh tải lên nằm trong volume `congtinland_app_storage`.
+
+- **Mã OTP admin**: `docker compose logs app | grep "Mã xác minh"`
+- Xóa sạch dữ liệu, làm lại từ đầu: `docker compose down -v`
+- Đổi cổng, tắt dữ liệu mẫu…: đặt biến `CTL_APP_PORT`, `CTL_DB_PORT`, `CTL_PMA_PORT`, `CTL_SEED_DEMO_DATA=false`
+  (xem đầu `docker-compose.yml`)
+
+Mật khẩu trong `docker-compose.yml` chỉ dùng cho máy dev.
+
+## Cài đặt không dùng Docker
 
 ```bash
 git clone https://github.com/TrungNguyen410/BATDONGSAN-LARAVEL.git
