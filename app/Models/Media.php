@@ -25,7 +25,7 @@ class Media extends Model
     ];
 
     protected $hidden = [
-        'video_slot',
+        'video_flag',
     ];
 
     protected function casts(): array

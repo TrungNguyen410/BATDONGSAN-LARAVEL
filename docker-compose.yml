@@ -59,10 +59,8 @@ services:
     volumes:
       - app_storage:/var/www/html/storage/app
 
-  # MariaDB 10.4, the version XAMPP ships and the one the app was tested on. The media migration's
-  # stored column video_slot = IF(..., property_id, NULL) fails elsewhere: MySQL 8.4 rejects the
-  # cascading foreign key on its base column (error 1215), MariaDB 10.11 and 11.4 reject an IF that
-  # returns a CHAR column (error 1901).
+  # MariaDB 10.4, the version XAMPP ships, so Docker and local runs share one database engine.
+  # The migrations also run on MySQL 8.0/8.4 and MariaDB 10.11/11.4.
   db:
     image: mariadb:10.4
     container_name: congtinland-db

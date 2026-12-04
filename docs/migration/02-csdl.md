@@ -58,7 +58,7 @@ erDiagram
         varchar2048 url
         boolean is_thumbnail
         timestamp uploaded_at
-        char36 video_slot UK "generated: 1 video/tin"
+        tinyint video_flag "generated: 1 nếu là video"
     }
     viewing_appointments {
         char36 id PK
@@ -122,7 +122,7 @@ Ngoài ra Laravel có thêm `sessions` (`user_id` là UUID), `cache`, `cache_loc
 | PostgreSQL | MySQL |
 |---|---|
 | `UNIQUE (regexp_replace(phone,'\s+',''))` khi phone khác rỗng | Cột sinh `phone_normalized` (bỏ space/tab/xuống dòng, rỗng → NULL) + `UNIQUE users_phone_normalized_unique` |
-| `UNIQUE (property_id) WHERE media_type IN (video)` | Cột sinh `video_slot` + `UNIQUE uk_media_single_video_per_property` (cùng tên constraint với Java) |
+| `UNIQUE (property_id) WHERE media_type IN (video)` | Cột sinh `video_flag` (1 nếu là video, còn lại NULL) + `UNIQUE uk_media_single_video_per_property (property_id, video_flag)` (cùng tên constraint với Java) |
 | `CHECK (price >= 0)` | `CHECK chk_properties_price` |
 | GIN(attributes), trigram index | Cột sinh `attr_ward`, `attr_transaction` có index; index thường trên `price`, `visitor_phone` |
 | Tên constraint `users_email_key`, `users_username_key` | Giữ nguyên tên để Service bắt lỗi trùng như `UserIdentityConstraints` |
@@ -141,8 +141,13 @@ và vi phạm ràng buộc SĐT duy nhất của bản Java.
 
 ## Môi trường chạy thực tế
 
-XAMPP trên máy là **MariaDB 10.4** (không phải MySQL 8) và **PHP 8.4** (`F:\xampp\php84`). Migration chỉ dùng tính
-năng có ở cả hai (cột sinh STORED, `JSON_EXTRACT`, `CHECK`), nên cũng chạy được trên MySQL 8.
+XAMPP trên máy là **MariaDB 10.4** (không phải MySQL 8) và **PHP 8.4** (`F:\xampp\php84`).
+
+Bản đầu của migration `media` sinh `video_slot = IF(video, property_id, NULL)`. Cách này chỉ chạy được trên MariaDB
+10.4: MySQL 8 báo lỗi 1215 (khóa ngoại cascade trên cột gốc của cột sinh STORED), MariaDB 10.11 và 11.4 báo lỗi 1901
+(`IF()` trả về cột `CHAR`). Từ 04/12/2026, migration dùng `video_flag = IF(video, 1, NULL)` + `UNIQUE (property_id,
+video_flag)`. Migration `2026_12_04_000100_replace_media_video_slot_with_video_flag` chuyển các CSDL đã tạo trước đó
+sang cột mới. Toàn bộ test chạy qua trên MySQL 8.0, 8.4 và MariaDB 10.4, 10.11, 11.4.
 
 ## Kết quả kiểm tra
 

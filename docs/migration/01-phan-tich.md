@@ -204,7 +204,7 @@ Phường/xã: `frontend-react/src/data/locations.js` hiện chỉ có **4 phư�
 | `attributes ->> k ~ regex` rồi so số | `JSON_UNQUOTE(JSON_EXTRACT(...)) REGEXP` + `CAST AS DECIMAL` | |
 | GIN(attributes), trigram index | Không có tương đương | Có thể thêm cột sinh (generated) cho `ward` để index — Q8 |
 | UNIQUE trên `regexp_replace(phone,'\s+','')` | Cột sinh `phone_normalized` + UNIQUE | MySQL cho phép NULL trùng trong UNIQUE ⇒ khớp điều kiện "chỉ khi phone khác rỗng" nếu chuỗi rỗng được đổi thành NULL |
-| UNIQUE partial 1 video/tin | Cột sinh `video_slot = IF(type IN video, property_id, NULL)` + UNIQUE | |
+| UNIQUE partial 1 video/tin | Cột sinh `video_flag = IF(type IN video, 1, NULL)` + `UNIQUE (property_id, video_flag)` | Không sinh từ `property_id`: MySQL 8 cấm khóa ngoại cascade trên cột gốc của cột sinh STORED |
 | `SELECT … FOR UPDATE` | `lockForUpdate()` | |
 | JWT + revoke `jti` | Session Laravel; đổi MK → `Auth::logoutOtherDevices` + kiểm `password_changed_at` | |
 | Mật khẩu Argon2/BCrypt | `Hash` bcrypt | Hash BCrypt `$2a$/$2b$` trong seed PHP kiểm tra được |

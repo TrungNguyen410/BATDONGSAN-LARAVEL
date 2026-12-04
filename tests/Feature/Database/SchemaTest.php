@@ -84,6 +84,16 @@ class SchemaTest extends TestCase
         $this->addMedia($property, MediaType::VIDEO_FILE);
     }
 
+    public function test_the_one_video_limit_is_per_property(): void
+    {
+        [$first, $second] = Property::query()->limit(2)->get()->all();
+
+        $this->addMedia($first, MediaType::VIDEO_LINK);
+        $this->addMedia($second, MediaType::VIDEO_FILE);
+
+        $this->assertSame(2, Media::query()->whereIn('property_id', [$first->id, $second->id])->count());
+    }
+
     public function test_price_cannot_be_negative(): void
     {
         $this->expectException(QueryException::class);

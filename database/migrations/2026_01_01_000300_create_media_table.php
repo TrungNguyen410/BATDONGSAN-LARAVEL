@@ -16,9 +16,14 @@ return new class extends Migration
             $table->boolean('is_thumbnail')->default(false);
             $table->timestamp('uploaded_at')->useCurrent();
             // Mirrors V2's partial unique index: at most one VIDEO_LINK/VIDEO_FILE per property.
-            $table->char('video_slot', 36)->nullable()
-                ->storedAs("IF(media_type IN ('VIDEO_LINK', 'VIDEO_FILE'), property_id, NULL)")
-                ->unique('uk_media_single_video_per_property');
+            // video_flag is 1 for a video and NULL otherwise, and the unique key ignores NULLs, so
+            // images are not limited by it. The generated column must not be derived from
+            // property_id: MySQL 8 refuses a cascading foreign key on a stored generated column's
+            // base column (error 1215), and MariaDB 10.11+ refuses an IF() returning a CHAR column
+            // (error 1901).
+            $table->unsignedTinyInteger('video_flag')->nullable()
+                ->storedAs("IF(media_type IN ('VIDEO_LINK', 'VIDEO_FILE'), 1, NULL)");
+            $table->unique(['property_id', 'video_flag'], 'uk_media_single_video_per_property');
         });
     }
 
